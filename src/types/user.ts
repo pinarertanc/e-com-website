@@ -1,6 +1,6 @@
 export interface User {
-  id?: string;        
-  sub?: string;          
+  id?: string;
+  sub?: string;
   email?: string;
   firstName?: string;
   lastName?: string;

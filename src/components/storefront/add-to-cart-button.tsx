@@ -7,41 +7,35 @@ import { Button } from "../ui/button";
 import { Check, ShoppingCart } from "lucide-react";
 import { MutedText } from "../typography";
 
-export function AddToCartButton({productId, disabled}:AddToCartButtonProps){
-
+export function AddToCartButton({ productId, disabled }: AddToCartButtonProps) {
   const [isPending, startTransition] = useTransition();
   const [added, setAdded] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const router = useRouter();
 
-  const handleAddToCart = () =>{
+  const handleAddToCart = () => {
     setErrorMessage(null);
 
-    startTransition(async ()=>{
-      const result = await addToCartAction(1,productId);
+    startTransition(async () => {
+      const result = await addToCartAction(1, productId);
 
-      if(!result.success){
+      if (!result.success) {
         setErrorMessage(result.error);
         return;
-
       }
 
       setAdded(true);
       router.refresh();
-      setTimeout(()=>{
+      setTimeout(() => {
         setAdded(false);
-      }, 2000)
-      
+      }, 2000);
     });
   };
 
-  return(
+  return (
     <div className="space-y-2">
-    <Button
-      onClick={handleAddToCart}
-      disabled={disabled || isPending}
-    >
-    {isPending ? (
+      <Button onClick={handleAddToCart} disabled={disabled || isPending}>
+        {isPending ? (
           "Ekleniyor..."
         ) : added ? (
           <>
@@ -54,14 +48,9 @@ export function AddToCartButton({productId, disabled}:AddToCartButtonProps){
             Sepete Ekle
           </>
         )}
-    </Button>
+      </Button>
 
-   {errorMessage && (
-        <MutedText>
-          {errorMessage}
-        </MutedText>
-      )}
-      </div>
-
-  )
+      {errorMessage && <MutedText>{errorMessage}</MutedText>}
+    </div>
+  );
 }

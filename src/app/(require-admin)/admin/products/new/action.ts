@@ -1,56 +1,54 @@
-'use server';
+"use server";
 
-import { requireAdmin} from '@/lib/auth0';
-import { addProduct } from '@/lib/products';
+import { requireAdmin } from "@/lib/auth0";
+import { addProduct } from "@/lib/products";
 import {
   createProductFormSchema,
   createProductImagesSchema,
-} from '@/lib/validation';
-import { put } from '@vercel/blob';
-import { stripe } from '@/lib/stripe';
-import { auth0 } from '@/lib/auth0'; 
-import { parseFormValues,flattenFieldErrors } from '@/types/product';
-import { CreateProductState } from '@/types/product';
-
-
+} from "@/lib/validation";
+import { put } from "@vercel/blob";
+import { stripe } from "@/lib/stripe";
+import { auth0 } from "@/lib/auth0";
+import { parseFormValues, flattenFieldErrors } from "@/types/product";
+import { CreateProductState } from "@/types/product";
+import { archiveStripeProduct } from "@/lib/stripe";
+import { priceStringToCents } from "@/types/currency";
 
 export async function createProduct(
   _prevState: CreateProductState | null,
   formData: FormData,
 ): Promise<CreateProductState> {
-
   await requireAdmin();
-   const session = await auth0.getSession();
+  const session = await auth0.getSession();
 
-   if (!session || !session.user) {
-  throw new Error("Bu işlem için oturum açmanız gerekmektedir.");
-}
-   const sellerId = session.user.sub;
+  if (!session || !session.user) {
+    throw new Error("Bu işlem için oturum açmanız gerekmektedir.");
+  }
+  const sellerId = session.user.sub;
 
   const values = await parseFormValues(formData);
-  
- 
+
   const parsed = createProductFormSchema.safeParse(values);
   if (!parsed.success) {
     return {
       success: false,
-      message: 'Please fix the errors below.',
+      message: "Please fix the errors below.",
       values,
       fieldErrors: flattenFieldErrors(parsed.error.flatten().fieldErrors),
     };
   }
 
   const images = formData
-    .getAll('images')
+    .getAll("images")
     .filter((entry): entry is File => entry instanceof File);
   const imagesParsed = createProductImagesSchema.safeParse(images);
   if (!imagesParsed.success) {
     return {
       success: false,
-      message: 'Please fix the errors below.',
+      message: "Please fix the errors below.",
       values,
       fieldErrors: {
-        images: imagesParsed.error.issues[0]?.message ?? 'Invalid images',
+        images: imagesParsed.error.issues[0]?.message ?? "Invalid images",
       },
     };
   }
@@ -60,17 +58,17 @@ export async function createProduct(
     imageUrls = await Promise.all(
       images.map(async (image) => {
         const blob = await put(image.name, image, {
-          access: 'public',
+          access: "public",
           addRandomSuffix: true,
         });
         return blob.url;
       }),
     );
   } catch (err) {
-    console.error('Vercel Blob Yükleme Hatası:', err);
+    console.error("Vercel Blob Yükleme Hatası:", err);
     return {
       success: false,
-      message: 'Resimler yüklenirken bir sorun oluştu.',
+      message: "Resimler yüklenirken bir sorun oluştu.",
       values,
     };
   }
@@ -78,28 +76,29 @@ export async function createProduct(
   if (!(imageUrls?.length > 0)) {
     return {
       success: false,
-      message: 'Lütfen en az bir resim yükleyin.',
+      message: "Lütfen en az bir resim yükleyin.",
       values,
     };
   }
 
-
-  const stripeProduct = await stripe.products.create({
-  name: parsed.data.name,
-  description: parsed.data.description,
-});
-
-const stripePrice = await stripe.prices.create({
-  product: stripeProduct.id,
-  unit_amount: Math.round(parseFloat(parsed.data.price) * 100),
-  currency: parsed.data.currency.toLowerCase(),
-});
+  const priceCents = priceStringToCents(parsed.data.price);
 
   try {
+    const stripeProduct = await stripe.products.create({
+      name: parsed.data.name,
+      description: parsed.data.description,
+    });
+
+    const stripePrice = await stripe.prices.create({
+      product: stripeProduct.id,
+      unit_amount: priceCents,
+      currency: parsed.data.currency.toLowerCase(),
+    });
+
     const createdProduct = await addProduct({
       name: parsed.data.name,
       description: parsed.data.description,
-      priceCents: Math.round(parseFloat(parsed.data.price) * 100),
+      priceCents,
       currency: parsed.data.currency,
       category: parsed.data.category,
       stock: parseInt(parsed.data.stock, 10),
@@ -109,13 +108,15 @@ const stripePrice = await stripe.prices.create({
       condition: parsed.data.condition,
       stripePriceId: stripePrice.id,
       stripeProductId: stripeProduct.id,
-      ageGroup: parsed.data.AgeGroup
+      ageGroup: parsed.data.ageGroup,
     });
 
     if (!createdProduct) {
+      await archiveStripeProduct(stripeProduct.id);
+
       return {
         success: false,
-        message: 'Failed saving product to database, please try again',
+        message: "Failed saving product to database, please try again",
         values,
       };
     }
@@ -125,13 +126,14 @@ const stripePrice = await stripe.prices.create({
       productId: createdProduct.id,
     };
   } catch (error) {
-    console.error('Veritabanı Kayıt Hatası:', error);
+    console.error("Veritabanı Kayıt Hatası:", error);
     return {
       success: false,
-      message: error instanceof Error ? error.message : 'Veritabanı bağlantı hatası oluştu.',
+      message:
+        error instanceof Error
+          ? error.message
+          : "Veritabanı bağlantı hatası oluştu.",
       values,
     };
   }
 }
-
-

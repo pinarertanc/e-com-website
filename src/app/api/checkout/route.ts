@@ -3,67 +3,70 @@ import { headers } from "next/headers";
 import { stripe } from "@/lib/stripe";
 import { getSessionUser } from "@/lib/auth0";
 import { getCartItemsByUserId } from "@/lib/cart";
+import { z } from "zod";
+
+const checkoutSchema = z.object({
+      cartItemIds: z.array(z.string().min(1)).min(1),
+    });
 
 export async function POST(request: Request) {
   try {
-   
     const user = await getSessionUser();
     if (!user || !user.sub) {
-      return NextResponse.json({ error: "Oturum açmanız gerekiyor." }, { status: 401 });
+      return NextResponse.json(
+        { error: "Oturum açmanız gerekiyor." },
+        { status: 401 },
+      );
     }
 
     const headersList = await headers();
     const origin = headersList.get("origin") || process.env.NEXT_PUBLIC_APP_URL;
 
-    const contentType = request.headers.get("content-type") || "";
-    let selectedCartItemIds: string[] = [];
-
-    if (contentType.includes("application/json")) {
-      const body = await request.json();
-      selectedCartItemIds = Array.isArray(body.cartItemIds) ? body.cartItemIds : [];
-    } else {
-
-      const formData = await request.formData();
-      const rawIds = formData.getAll("cartItemIds").map(String);
-      selectedCartItemIds = rawIds;
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
     }
 
-    if (selectedCartItemIds.length === 0) {
+    const parsed = checkoutSchema.safeParse(body);
+    if (!parsed.success) {
       return NextResponse.json(
-        { error: "Ödeme için en az bir ürün seçmelisiniz." },
-        { status: 400 }
+        { error: "Invalid cart item IDs" },
+        { status: 400 },
       );
     }
 
+    const selectedCartItemIds = parsed.data.cartItemIds;
 
     const userCartItems = await getCartItemsByUserId(user.sub);
     const itemsToPay = userCartItems.filter((item) =>
-      selectedCartItemIds.includes(item.id)
+      selectedCartItemIds.includes(item.id),
     );
 
     if (itemsToPay.length === 0) {
       return NextResponse.json(
         { error: "Seçilen ürünler sepetinizde bulunamadı." },
-        { status: 400 }
+        { status: 400 },
       );
     }
-
 
     for (const item of itemsToPay) {
       if (!item.product.stripePriceId) {
         return NextResponse.json(
-          { error: `"${item.product.name}" ürünü için Stripe fiyat tanımı eksik.` },
-          { status: 400 }
+          {
+            error: `"${item.product.name}" ürünü için Stripe fiyat tanımı eksik.`,
+          },
+          { status: 400 },
         );
       }
       if (item.product.stock < item.quantity) {
         return NextResponse.json(
           { error: `"${item.product.name}" için yeterli stok kalmadı.` },
-          { status: 400 }
+          { status: 400 },
         );
       }
     }
-
 
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
@@ -83,18 +86,15 @@ export async function POST(request: Request) {
     if (!session.url) {
       return NextResponse.json(
         { error: "Checkout session URL oluşturulamadı." },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
-    if (contentType.includes("application/json")) {
-      return NextResponse.json({ url: session.url });
-    }
-
-    return NextResponse.redirect(session.url, 303);
+    return NextResponse.json({ url: session.url });
   } catch (err) {
     console.error("Stripe checkout route error:", err);
-    const message = err instanceof Error ? err.message : "Beklenmeyen bir hata oluştu.";
+    const message =
+      err instanceof Error ? err.message : "Beklenmeyen bir hata oluştu.";
     const statusCode =
       typeof err === "object" &&
       err !== null &&

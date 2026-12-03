@@ -18,13 +18,21 @@ const initialState: actionResponse = {
 };
 
 export function ProfileForm({ user }: ProfileFormProps) {
-  const [state, formAction, isPending] = useActionState(updateProfileAction, initialState);
+  const [state, formAction, isPending] = useActionState(
+    updateProfileAction,
+    initialState,
+  );
 
   return (
-    <form action={formAction} className="space-y-4 w-full max-w-md bg-card text-card-foreground p-6 rounded-xl border border-border shadow-sm">
-
+    <form
+      action={formAction}
+      className="space-y-4 w-full max-w-md bg-card text-card-foreground p-6 rounded-xl border border-border shadow-sm"
+    >
       <div>
-        <Label htmlFor="phone" className="block text-xs font-semibold text-foreground mb-1">
+        <Label
+          htmlFor="phone"
+          className="block text-xs font-semibold text-foreground mb-1"
+        >
           Telefon
         </Label>
         <Input
@@ -44,7 +52,10 @@ export function ProfileForm({ user }: ProfileFormProps) {
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <Label htmlFor="city" className="block text-xs font-semibold text-foreground mb-1">
+          <Label
+            htmlFor="city"
+            className="block text-xs font-semibold text-foreground mb-1"
+          >
             İl
           </Label>
           <Input
@@ -63,7 +74,10 @@ export function ProfileForm({ user }: ProfileFormProps) {
         </div>
 
         <div>
-          <Label htmlFor="district" className="block text-xs font-semibold text-foreground mb-1">
+          <Label
+            htmlFor="district"
+            className="block text-xs font-semibold text-foreground mb-1"
+          >
             İlçe
           </Label>
           <Input
@@ -83,7 +97,10 @@ export function ProfileForm({ user }: ProfileFormProps) {
       </div>
 
       <div>
-        <Label htmlFor="address" className="block text-xs font-semibold text-foreground mb-1">
+        <Label
+          htmlFor="address"
+          className="block text-xs font-semibold text-foreground mb-1"
+        >
           Adres
         </Label>
         <Textarea

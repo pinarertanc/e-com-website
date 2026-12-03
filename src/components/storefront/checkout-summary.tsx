@@ -1,5 +1,4 @@
-
-'use client';
+"use client";
 
 import { useState } from "react";
 import { BodyText, MutedText, PageTitle } from "../typography";
@@ -15,13 +14,12 @@ export function CheckoutSummary({ selectedItems }: CheckoutSummaryProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-
   const subtotalCents = selectedItems.reduce(
     (sum, item) => sum + item.product.priceCents * item.quantity,
-    0
+    0,
   );
 
-  const shippingCents = 0; 
+  const shippingCents = 0;
   const totalCents = subtotalCents + shippingCents;
 
   const currency = (selectedItems[0]?.product.currency as Currency) || "TRY";
@@ -47,14 +45,13 @@ export function CheckoutSummary({ selectedItems }: CheckoutSummaryProps) {
         throw new Error(data.error || "Ödeme oturumu başlatılamadı.");
       }
 
-     
       window.location.href = data.url;
     } catch (error) {
       console.error("Checkout başlatma hatası:", error);
       setErrorMsg(
         error instanceof Error
           ? error.message
-          : "Ödeme başlatılırken bir hata oluştu."
+          : "Ödeme başlatılırken bir hata oluştu.",
       );
       setIsLoading(false);
     }
@@ -90,9 +87,7 @@ export function CheckoutSummary({ selectedItems }: CheckoutSummaryProps) {
         <BodyText>{formatPrice(totalCents, currency)}</BodyText>
       </div>
 
-      {errorMsg && (
-        <p className="text-sm text-destructive">{errorMsg}</p>
-      )}
+      {errorMsg && <p className="text-sm text-destructive">{errorMsg}</p>}
 
       <CheckoutButton
         className="mt-2 w-full"
@@ -102,8 +97,8 @@ export function CheckoutSummary({ selectedItems }: CheckoutSummaryProps) {
         {isLoading
           ? "Yönlendiriliyor..."
           : selectedItems.length === 0
-          ? "Ödeme İçin Ürün Seçin"
-          : `Ödeme Yap (${formatPrice(totalCents, currency)})`}
+            ? "Ödeme İçin Ürün Seçin"
+            : `Ödeme Yap (${formatPrice(totalCents, currency)})`}
       </CheckoutButton>
     </div>
   );

@@ -17,6 +17,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { BodyText, MutedText, PageTitle } from "@/components/typography";
 import { stripe } from "@/lib/stripe";
+import { requireUser } from "@/lib/auth0";
 
 export const metadata: Metadata = {
   title: "Order confirmed",
@@ -55,6 +56,15 @@ export default async function CheckoutSuccessPage({
       />
     );
   }
+  const user = await requireUser();
+  if (session.metadata?.userId !== user.sub) {
+    return (
+      <CheckoutStatusMessage
+        title="We could not find this order"
+        description="This order does not belong to your account."
+      />
+    );
+  }
 
   switch (session.status) {
     case "open":
@@ -78,11 +88,7 @@ export default async function CheckoutSuccessPage({
   }
 }
 
-function OrderConfirmation({
-  session,
-}: {
-  session: Stripe.Checkout.Session;
-}) {
+function OrderConfirmation({ session }: { session: Stripe.Checkout.Session }) {
   const customer = session.customer_details;
   const lineItems = session.line_items?.data ?? [];
   const currency = session.currency;
@@ -107,13 +113,7 @@ function OrderConfirmation({
         <MutedText className="mt-2 max-w-md">
           Your payment was successful. A confirmation
           {customer?.email ? (
-            <>
-              {" "}
-              will be sent to{" "}
-              
-                {customer.email}
-              
-            </>
+            <> will be sent to {customer.email}</>
           ) : (
             " email is on the way"
           )}
@@ -131,7 +131,9 @@ function OrderConfirmation({
                   Placed {formatOrderDate(session.created)}
                 </CardDescription>
               </div>
-              <Badge variant={paymentStatus.variant}>{paymentStatus.label}</Badge>
+              <Badge variant={paymentStatus.variant}>
+                {paymentStatus.label}
+              </Badge>
             </div>
           </CardHeader>
           <CardContent className="grid gap-4 sm:grid-cols-2">
@@ -185,10 +187,7 @@ function OrderConfirmation({
                             : null}
                         </MutedText>
                       </div>
-                      <MutedText
-                        
-                        className="shrink-0"
-                      >
+                      <MutedText className="shrink-0">
                         {formatStripeAmount(item.amount_total, item.currency)}
                       </MutedText>
                     </li>
@@ -229,7 +228,10 @@ function OrderConfirmation({
           </CardFooter>
         </Card>
 
-        {customerName || customer?.email || billingAddress.length > 0 || shipping ? (
+        {customerName ||
+        customer?.email ||
+        billingAddress.length > 0 ||
+        shipping ? (
           <Card>
             <CardHeader>
               <CardTitle>Customer details</CardTitle>
@@ -240,13 +242,9 @@ function OrderConfirmation({
             <CardContent className="grid gap-6 sm:grid-cols-2">
               <div className="space-y-1">
                 <PageTitle>Contact</PageTitle>
-                {customerName ? (
-                  <BodyText>{customerName}</BodyText>
-                ) : null}
+                {customerName ? <BodyText>{customerName}</BodyText> : null}
                 {customer?.email ? (
-                  <MutedText
-                    className="flex items-center gap-1.5"
-                  >
+                  <MutedText className="flex items-center gap-1.5">
                     <Mail className="size-3.5 shrink-0" aria-hidden="true" />
                     {customer.email}
                   </MutedText>
@@ -259,22 +257,16 @@ function OrderConfirmation({
               {shipping ? (
                 <div className="space-y-1">
                   <PageTitle>Shipping address</PageTitle>
-                  {shipping.name ? (
-                    <BodyText>{shipping.name}</BodyText>
-                  ) : null}
+                  {shipping.name ? <BodyText>{shipping.name}</BodyText> : null}
                   {shippingAddress.map((line) => (
-                    <MutedText key={line} >
-                      {line}
-                    </MutedText>
+                    <MutedText key={line}>{line}</MutedText>
                   ))}
                 </div>
               ) : billingAddress.length > 0 ? (
                 <div className="space-y-1">
                   <PageTitle>Billing address</PageTitle>
                   {billingAddress.map((line) => (
-                    <MutedText key={line} >
-                      {line}
-                    </MutedText>
+                    <MutedText key={line}>{line}</MutedText>
                   ))}
                 </div>
               ) : null}
@@ -283,12 +275,10 @@ function OrderConfirmation({
         ) : null}
 
         <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
-          
-          
-            <MutedText className="underline-offset-4 hover:underline">
-              <a href="mailto:orders@example.com">orders@example.com</a>
-            </MutedText>
-         
+          <MutedText className="underline-offset-4 hover:underline">
+            <a href="mailto:orders@example.com">orders@example.com</a>
+          </MutedText>
+
           <Button asChild>
             <Link href="/home">Continue shopping</Link>
           </Button>
@@ -328,8 +318,8 @@ function CheckoutStatusMessage({
 function OrderMeta({ label, value }: { label: string; value: string }) {
   return (
     <div className="space-y-1">
-      <MutedText >{label}</MutedText>
-      <BodyText >{value}</BodyText>
+      <MutedText>{label}</MutedText>
+      <BodyText>{value}</BodyText>
     </div>
   );
 }
@@ -345,14 +335,8 @@ function TotalsRow({
 }) {
   return (
     <div className="flex items-center justify-between gap-4">
-      <MutedText>
-        {label}
-      </MutedText>
-      <BodyText
-      
-      >
-        {value}
-      </BodyText>
+      <MutedText>{label}</MutedText>
+      <BodyText>{value}</BodyText>
     </div>
   );
 }

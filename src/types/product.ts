@@ -1,4 +1,3 @@
-
 import { Currency } from "./currency";
 
 export enum ProductCategory {
@@ -33,38 +32,52 @@ export enum ProductSort {
   PRICE_DESC = "price_desc",
 }
 
-
-
-export const PRODUCT_CATEGORY_OPTIONS: { value: ProductCategory; label: string }[] = [
-  { value: ProductCategory.STROLLERS_AND_CARRIERS, label: "Bebek Arabası & Oto Koltuğu" },
-  { value: ProductCategory.CLOTHING_AND_SHOES, label: "Giyim, Ayakkabı & Tulum" },
-  { value: ProductCategory.NURSERY_AND_FURNITURE, label: "Bebek Odası & Beşik" },
+export const PRODUCT_CATEGORY_OPTIONS: {
+  value: ProductCategory;
+  label: string;
+}[] = [
+  {
+    value: ProductCategory.STROLLERS_AND_CARRIERS,
+    label: "Bebek Arabası & Oto Koltuğu",
+  },
+  {
+    value: ProductCategory.CLOTHING_AND_SHOES,
+    label: "Giyim, Ayakkabı & Tulum",
+  },
+  {
+    value: ProductCategory.NURSERY_AND_FURNITURE,
+    label: "Bebek Odası & Beşik",
+  },
   { value: ProductCategory.FEEDING_AND_CARE, label: "Beslenme & Bakım" },
   { value: ProductCategory.TOYS_AND_BOOKS, label: "Oyuncak & Eğitici Setler" },
   { value: ProductCategory.MATERNITY_AND_MOM, label: "Anne & Hamilelik" },
   { value: ProductCategory.OTHER, label: "Diğer" },
 ];
 
-export const CATEGORY_FILTER_OPTIONS: { value: ProductCategory | "all"; label: string }[] = [
-  { value: "all", label: "Tüm Kategoriler" },
-  ...PRODUCT_CATEGORY_OPTIONS,
-];
+export const CATEGORY_FILTER_OPTIONS: {
+  value: ProductCategory | "all";
+  label: string;
+}[] = [{ value: "all", label: "Tüm Kategoriler" }, ...PRODUCT_CATEGORY_OPTIONS];
 
-export const CONDITION_OPTIONS: { value: ProductCondition; label: string; description: string }[] = [
-  { 
-    value: ProductCondition.NEW, 
-    label: "Sıfır / Etiketli", 
-    description: "Hiç kullanılmadı, etiketli veya ambalajında" 
+export const CONDITION_OPTIONS: {
+  value: ProductCondition;
+  label: string;
+  description: string;
+}[] = [
+  {
+    value: ProductCondition.NEW,
+    label: "Sıfır / Etiketli",
+    description: "Hiç kullanılmadı, etiketli veya ambalajında",
   },
-  { 
-    value: ProductCondition.LIKE_NEW, 
-    label: "Yeni Gibi", 
-    description: "Çok az kullanılmış, lekesiz ve kusursuz" 
+  {
+    value: ProductCondition.LIKE_NEW,
+    label: "Yeni Gibi",
+    description: "Çok az kullanılmış, lekesiz ve kusursuz",
   },
-  { 
-    value: ProductCondition.USED, 
-    label: "Kullanılmış", 
-    description: "Kullanım izleri var ama temiz ve tam işlevsel" 
+  {
+    value: ProductCondition.USED,
+    label: "Kullanılmış",
+    description: "Kullanım izleri var ama temiz ve tam işlevsel",
   },
 ];
 
@@ -84,7 +97,6 @@ export const PRODUCT_SORT_OPTIONS: { value: ProductSort; label: string }[] = [
   { value: ProductSort.PRICE_DESC, label: "Fiyat (Önce en pahalı)" },
 ];
 
-
 export function isCategory(value: string): value is ProductCategory {
   return Object.values(ProductCategory).includes(value as ProductCategory);
 }
@@ -102,7 +114,9 @@ export function isProductSort(value: string): value is ProductSort {
 }
 
 export function formatCategoryLabel(category: ProductCategory): string {
-  const option = PRODUCT_CATEGORY_OPTIONS.find((item) => item.value === category);
+  const option = PRODUCT_CATEGORY_OPTIONS.find(
+    (item) => item.value === category,
+  );
   return option?.label ?? category;
 }
 
@@ -126,11 +140,11 @@ export type Product = {
   currency: Currency;
   stock: number;
   ageGroup?: AgeGroup | undefined;
-  imageUrls: readonly string [];
+  imageUrls: readonly string[];
   isActive: boolean;
   sellerId: string;
   stripePriceId: string;
-  stripeProductId : string;
+  stripeProductId: string;
   createdAt: Date;
   updatedAt: Date;
 };
@@ -138,13 +152,11 @@ export type Product = {
 export type ProductActionState = {
   error: string | null;
   success?: boolean;
-  
 };
 
 export type EditProductFormProps = {
-  product : Product;
+  product: Product;
 };
-
 
 export type UpdateProductState = {
   error?: string;
@@ -168,25 +180,26 @@ export type CreateProductFormValues = {
   productId: string;
 };
 
-export async function parseFormValues(formData: FormData): Promise<CreateProductFormValues> {
+export async function parseFormValues(
+  formData: FormData,
+): Promise<CreateProductFormValues> {
   return {
-    name: String(formData.get('name') ?? ''),
-    description: String(formData.get('description') ?? ''),
-    price: String(formData.get('price') ?? ''),
-    currency: String(formData.get('currency') ?? '') as Currency,
-    category: String(formData.get('category') ?? '') as ProductCategory,
-    stock: String(formData.get('stock') ?? ''),
-    isActive: formData.get('isActive') === 'on',
-    condition: String(formData.get('condition') ?? '') as ProductCondition,
-    ageGroup: String(formData.get("ageGroup") ?? '') as AgeGroup,
-    sellerId: String(formData.get("sellerId") ?? ''),
-    productId: String(formData.get("productId") ?? '')
+    name: String(formData.get("name") ?? ""),
+    description: String(formData.get("description") ?? ""),
+    price: String(formData.get("price") ?? ""),
+    currency: String(formData.get("currency") ?? "") as Currency,
+    category: String(formData.get("category") ?? "") as ProductCategory,
+    stock: String(formData.get("stock") ?? ""),
+    isActive: formData.get("isActive") === "on",
+    condition: String(formData.get("condition") ?? "") as ProductCondition,
+    ageGroup: String(formData.get("ageGroup") ?? "") as AgeGroup,
+    sellerId: String(formData.get("sellerId") ?? ""),
+    productId: String(formData.get("productId") ?? ""),
   };
 }
 
-
 export type CreateProductFieldErrors = Partial<
-  Record<keyof CreateProductFormValues | 'images', string>
+  Record<keyof CreateProductFormValues | "images", string>
 >;
 
 export type CreateProductState =
@@ -198,15 +211,13 @@ export type CreateProductState =
       fieldErrors?: CreateProductFieldErrors;
     };
 
-
 export function flattenFieldErrors(
   fieldErrors: Record<string, string[] | undefined>,
 ): CreateProductFieldErrors {
   return Object.fromEntries(
     Object.entries(fieldErrors).map(([key, messages]) => [
       key,
-      messages?.[0] ?? '',
+      messages?.[0] ?? "",
     ]),
   ) as CreateProductFieldErrors;
 }
-

@@ -35,10 +35,7 @@ export function ProductCard({
   id,
   quantity,
 }: ProductCardProps) {
-  const priceLabel = formatPrice(
-    priceCents,
-    currency as Currency,
-  );
+  const priceLabel = formatPrice(priceCents, currency as Currency);
 
   return (
     <Card className="overflow-hidden">
@@ -62,7 +59,9 @@ export function ProductCard({
           <CardTitle className="line-clamp-1 text-base">{name}</CardTitle>
           <Badge variant="secondary">{formatCategoryLabel(category)}</Badge>
         </div>
-        <CardDescription className="line-clamp-2">{description}</CardDescription>
+        <CardDescription className="line-clamp-2">
+          {description}
+        </CardDescription>
       </CardHeader>
       <CardFooter className="border-t border-border pt-4 flex justify-between">
         <p className="text-lg font-semibold text-foreground">{priceLabel}</p>

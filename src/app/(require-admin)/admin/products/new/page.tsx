@@ -15,7 +15,8 @@ export default function NewProductPage() {
           Create product
         </h1>
         <p className="text-sm text-muted-foreground">
-          Save product data with Prisma + MongoDB and upload images to Vercel Blob.
+          Save product data with Prisma + MongoDB and upload images to Vercel
+          Blob.
         </p>
       </div>
 

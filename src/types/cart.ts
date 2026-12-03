@@ -1,4 +1,4 @@
-import {Product} from "@/types/product";
+import { Product } from "@/types/product";
 
 export type CartItemsWithProduct = {
   id: string;
@@ -14,10 +14,9 @@ export interface CartViewProps {
 }
 
 export type AddToCartResult =
-  | { success: true; message: string }
-  | { success: false; error: string };
+  { success: true; message: string } | { success: false; error: string };
 
-  export interface AddToCartButtonProps{
-    productId: string;
-    disabled: boolean;
-  }
+export interface AddToCartButtonProps {
+  productId: string;
+  disabled: boolean;
+}

@@ -1,20 +1,19 @@
-import 'server-only'
+import "server-only";
 
-import Stripe from 'stripe'
+import Stripe from "stripe";
 
-const stripeKey = ()=>{
-  if(process.env.STRIPE_SECRET_KEY){
+const stripeKey = () => {
+  if (process.env.STRIPE_SECRET_KEY) {
     return process.env.STRIPE_SECRET_KEY;
   } else {
-    throw Error ('Missing stripe secret key')
+    throw Error("Missing stripe secret key");
   }
-}
+};
 
 export const stripe = new Stripe(stripeKey());
 
 export async function archiveStripeProduct(stripeProductId: string) {
   try {
-    
     const archivedProduct = await stripe.products.update(stripeProductId, {
       active: false,
     });
@@ -26,8 +25,8 @@ export async function archiveStripeProduct(stripeProductId: string) {
 
     await Promise.all(
       prices.data.map((price) =>
-        stripe.prices.update(price.id, { active: false })
-      )
+        stripe.prices.update(price.id, { active: false }),
+      ),
     );
 
     return archivedProduct;
@@ -36,7 +35,6 @@ export async function archiveStripeProduct(stripeProductId: string) {
     throw error;
   }
 }
-
 
 interface SyncStripeProductParams {
   existingStripeProductId?: string | null;
@@ -66,7 +64,6 @@ export async function syncStripeProduct({
 }> {
   let stripeProductId = existingStripeProductId || "";
   let stripePriceId = existingStripePriceId || "";
-
 
   if (!stripeProductId) {
     const createdProduct = await stripe.products.create({

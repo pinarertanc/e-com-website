@@ -13,7 +13,12 @@ import {
 } from "@/components/ui/table";
 import { getAllProducts } from "@/lib/products";
 import { Currency, formatPrice } from "@/types/currency";
-import { AgeGroup, formatCategoryLabel,formatAgeGroupLabel, type ProductCategory } from "@/types/product";
+import {
+  AgeGroup,
+  formatCategoryLabel,
+  formatAgeGroupLabel,
+  type ProductCategory,
+} from "@/types/product";
 
 export async function AdminProductsTable() {
   const products = await getAllProducts();
@@ -83,7 +88,9 @@ export async function AdminProductsTable() {
               <TableCell className="text-right">
                 <div className="flex justify-end gap-2">
                   <Button asChild variant="outline" size="sm">
-                    <Link href={`/admin/products/${product.id}/edit`}>Edit</Link>
+                    <Link href={`/admin/products/${product.id}/edit`}>
+                      Edit
+                    </Link>
                   </Button>
                   <Button asChild variant="destructive" size="sm">
                     <Link href={`/admin/products/${product.id}/delete`}>

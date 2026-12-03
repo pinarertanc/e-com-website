@@ -1,4 +1,4 @@
-import 'server-only';
+import "server-only";
 import { parseStorefrontFiltersFromSearchParams } from "@/lib/validation";
 import type { FieldOutputTypes } from "@/prisma/contract";
 import { db } from "@/prisma/db";
@@ -13,7 +13,7 @@ import {
 
 type DbProduct = FieldOutputTypes["__unbound__"]["Product"];
 
- function toAppProduct(product: DbProduct) {
+function toAppProduct(product: DbProduct) {
   return {
     id: String(product._id),
     name: product.name,
@@ -44,13 +44,11 @@ export async function getStorefrontProducts(
 ): Promise<Product[]> {
   try {
     const products = await db.orm.products.all();
-    
-    return products
-      .map(toAppProduct)
-      .filter((product) => {
-        if (!product.isActive) return false;
-        return true;
-      });
+
+    return products.map(toAppProduct).filter((product) => {
+      if (!product.isActive) return false;
+      return true;
+    });
   } catch (error) {
     console.error("getStorefrontProducts Hatası:", error);
     return [];
@@ -58,27 +56,22 @@ export async function getStorefrontProducts(
 }
 
 export async function getAllProducts(): Promise<Product[]> {
-
-  try{
-    const products = await db.orm.products.all()
+  try {
+    const products = await db.orm.products.all();
     return products.map(toAppProduct);
-  }catch(error){
+  } catch (error) {
     console.error("getAllProducts Hatası:", error);
-      return [];
+    return [];
   }
 }
 
-export async function getProductById(_id:string){
-  
-    const foundProduct = await db.orm.products
-    .where({_id})
-    .first()
-    if (!foundProduct) {
+export async function getProductById(_id: string) {
+  const foundProduct = await db.orm.products.where({ _id }).first();
+  if (!foundProduct) {
     return null;
   }
   return toAppProduct(foundProduct);
-  }
-  
+}
 
 export async function parseStorefrontFilters(
   searchParams: Record<string, string | string[] | undefined>,
@@ -99,9 +92,9 @@ export async function addProduct(
     priceCents: product.priceCents,
     currency: product.currency,
     category: product.category,
-    condition: product.condition,           
-    ageGroup: product.ageGroup ?? null,     
-    sellerId: product.sellerId,             
+    condition: product.condition,
+    ageGroup: product.ageGroup ?? null,
+    sellerId: product.sellerId,
     stock: product.stock,
     imageUrls: product.imageUrls,
     isActive: product.isActive,
@@ -109,50 +102,43 @@ export async function addProduct(
     updatedAt: now,
     stripePriceId: product.stripePriceId,
     stripeProductId: product.stripeProductId,
-  })
+  });
   return toAppProduct(createdProduct);
 }
 
-export async function updateProduct(_id:string, product:Omit<Product, "id" | "createdAt" | "updatedAt">): Promise<Product | null>{
+export async function updateProduct(
+  _id: string,
+  product: Omit<Product, "id" | "createdAt" | "updatedAt">,
+): Promise<Product | null> {
   const now = new Date();
-  const updatedProduct = await db.orm.products
-  .where({_id})
-  .update({
+  const updatedProduct = await db.orm.products.where({ _id }).update({
     name: product.name,
     description: product.description,
     priceCents: product.priceCents,
     currency: product.currency,
     category: product.category,
-    condition: product.condition,           
-    ageGroup: product.ageGroup,     
-    sellerId: product.sellerId,             
+    condition: product.condition,
+    ageGroup: product.ageGroup,
+    sellerId: product.sellerId,
     stock: product.stock,
     imageUrls: product.imageUrls,
     isActive: product.isActive,
     stripePriceId: product.stripePriceId,
     stripeProductId: product.stripeProductId,
     updatedAt: now,
-  })
-  if(!updatedProduct){
+  });
+  if (!updatedProduct) {
     return null;
   }
   return toAppProduct(updatedProduct);
-
 }
 
+export async function deleteProduct(_id: string): Promise<Product | null> {
+  const deletedProduct = await db.orm.products.where({ _id }).delete();
 
-export async function deleteProduct(_id:string): Promise<Product | null>{
-  const deletedProduct = await db.orm.products
-  .where({_id})
-  .delete()
-
-  if(!deletedProduct){
+  if (!deletedProduct) {
     return null;
   }
 
   return toAppProduct(deletedProduct);
 }
-
-
-
-

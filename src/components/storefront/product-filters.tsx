@@ -65,7 +65,7 @@ export function ProductFilters({ category, sort }: ProductFiltersProps) {
         value={sort ?? ""}
         onValueChange={(value) => {
           if (isProductSort(value ?? "")) {
-            updateFilters({ sort: value as ProductSort});
+            updateFilters({ sort: value as ProductSort });
           }
         }}
       >
