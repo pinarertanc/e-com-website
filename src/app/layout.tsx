@@ -4,7 +4,6 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/themeProvider";
 
-
 const publicSansHeading = Public_Sans({
   subsets: ["latin"],
   variable: "--font-heading",
@@ -22,7 +21,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 export const metadata: Metadata = {
-  metadataBase: new URL("https://hurc.com"), 
+  metadataBase: new URL("https://hurc.com"),
   title: {
     default: "Hurç | Çocuk Eşyalarını Paraya Çevir, Evde Yer Aç",
     template: "%s | Hurç",
@@ -38,8 +37,6 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  
- 
   return (
     <html
       lang="en"
@@ -56,13 +53,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <ThemeProvider
-      attribute="class"
-      defaultTheme="system"
-      enableSystem
-      disableTransitionOnChange
-    >
-      {children}
-    </ThemeProvider>
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

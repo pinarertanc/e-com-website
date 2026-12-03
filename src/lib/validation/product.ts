@@ -34,13 +34,10 @@ export const createProductFormSchema = z.object({
     .refine((value) => Number(value) >= 0, "Stock cannot be negative"),
   isActive: z.boolean(),
   condition: productConditionSchema,
-  AgeGroup: ageGroupSchema,
-  });
-
+  ageGroup: ageGroupSchema,
+});
 
 export type CreateProductFormInput = z.infer<typeof createProductFormSchema>;
-
-
 
 // createProductFormSchema keeps price/stock as strings so we can re-show the user's input on errors.
 // createProductDataSchema runs the same validation, then converts to DB types (priceCents, numeric stock).
@@ -54,37 +51,31 @@ export const createProductDataSchema = createProductFormSchema.transform(
     stock: Number(values.stock),
     isActive: values.isActive,
     condition: values.condition,
-    ageGroup: values.AgeGroup,
+    ageGroup: values.ageGroup,
   }),
 );
 
 export type CreateProductData = z.infer<typeof createProductDataSchema>;
 
-
-
 export const UpdateProductFormSchema = createProductFormSchema;
 
-export type UpdateProductFormInput =z.infer<typeof UpdateProductFormSchema>;
+export type UpdateProductFormInput = z.infer<typeof UpdateProductFormSchema>;
 
 export const updateProductDataSchema = UpdateProductFormSchema.transform(
-  (values)=> ({
-    name:values.name,
+  (values) => ({
+    name: values.name,
     description: values.description,
-    priceCents:priceStringToCents(values.price),
-    cuurency:values.currency,
-    category:values.category,
-    stock:Number(values.stock),
-    isActive:values.isActive,
-    condition:values.condition,
-    AgeGroup:values.AgeGroup,
-
-  })
-)
+    priceCents: priceStringToCents(values.price),
+    cuurency: values.currency,
+    category: values.category,
+    stock: Number(values.stock),
+    isActive: values.isActive,
+    condition: values.condition,
+    AgeGroup: values.ageGroup,
+  }),
+);
 
 export type UpdateProductData = z.infer<typeof updateProductDataSchema>;
-
-
-
 
 // Image uploads come from <input type="file"> as File objects in FormData — not strings.
 // productImageFileSchema checks one file; createProductImagesSchema wraps it in an array

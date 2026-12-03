@@ -1,33 +1,40 @@
 "use client";
 
-import { useActionState, useState} from "react";
+import { useActionState, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { FormField } from "../formField";
-
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ACCEPTED_IMAGE_ACCEPT_ATTR } from "@/lib/product-images";
-import { Currency, EU_CURRENCY_OPTIONS } from "@/types/currency";
-import { PRODUCT_CATEGORY_OPTIONS, CONDITION_OPTIONS, Product, AGE_GROUP_OPTIONS } from "@/types/product";
-import { updateProductAction} from "@/app/(require-admin)/admin/products/[id]/edit/action";
-import { ProductActionState } from '@/types/product';
-type EditProductFormProps = {
-  product: Product;
-};
+import { EU_CURRENCY_OPTIONS } from "@/types/currency";
+import {
+  PRODUCT_CATEGORY_OPTIONS,
+  CONDITION_OPTIONS,
+  AGE_GROUP_OPTIONS,
+  EditProductFormProps,
+  UpdateProductState,
+} from "@/types/product";
+import { updateProductAction } from "@/app/(require-admin)/admin/products/[id]/edit/action";
 
-const initialState: ProductActionState = {
-  error: null,
+const initialState: UpdateProductState = {
+  success: false,
+  message: "",
+  error: undefined,
+  fieldErrors: {},
 };
 
 export function EditProductForm({ product }: EditProductFormProps) {
-  const [state, formAction, isPending] = useActionState(updateProductAction, initialState);
+  const [state, formAction, isPending] = useActionState(
+    updateProductAction,
+    initialState,
+  );
 
   const [existingImages, setExistingImages] = useState<string[]>(
-  product.imageUrls ? [...product.imageUrls] : []
-);
+    product.imageUrls ? [...product.imageUrls] : [],
+  );
   const [imagesToDelete, setImagesToDelete] = useState<string[]>([]);
 
   const handleRemoveExistingImage = (imageUrls: string) => {
@@ -37,26 +44,53 @@ export function EditProductForm({ product }: EditProductFormProps) {
 
   return (
     <form action={formAction} className="space-y-8">
-  
-      <input type="hidden" name="sellerId" value={product.sellerId} />
-      <input type="hidden" name="productId" value={product.id} />
-      <input type="hidden" name="imageUrls" value={JSON.stringify(existingImages)} />
-      <input type="hidden" name="imagesToDelete" value={JSON.stringify(imagesToDelete)} />
+      <Input type="hidden" name="sellerId" value={product.sellerId} />
+      <Input type="hidden" name="productId" value={product.id} />
+      <Input
+        type="hidden"
+        name="imageUrls"
+        value={JSON.stringify(existingImages)}
+      />
+      <Input
+        type="hidden"
+        name="imagesToDelete"
+        value={JSON.stringify(imagesToDelete)}
+      />
+      <Input
+        type="hidden"
+        name="stripeProductId"
+        value={product.stripeProductId}
+      />
+      <Input type="hidden" name="stripePriceId" value={product.stripePriceId} />
 
-      {state?.error && (
+      {(state?.error || (state?.message && !state?.success)) && (
         <div
           role="alert"
-          className="rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive"
+          className="rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive space-y-1"
         >
-          {state.error}
+          <p className="font-medium">{state.error || state.message}</p>
+          {state.fieldErrors && Object.keys(state.fieldErrors).length > 0 && (
+            <ul className="list-disc pl-5 text-xs">
+              {Object.entries(state.fieldErrors).map(([field, err]) =>
+                err ? (
+                  <li key={field}>
+                    <strong>{field}:</strong> {err}
+                  </li>
+                ) : null,
+              )}
+            </ul>
+          )}
         </div>
       )}
 
       <section className="space-y-4">
         <div>
-          <h2 className="text-base font-semibold text-foreground">Basic details</h2>
+          <h2 className="text-base font-semibold text-foreground">
+            Basic details
+          </h2>
           <p className="text-sm text-muted-foreground">
-            Core product information stored in the <code>products</code> collection.
+            Core product information stored in the <code>products</code>{" "}
+            collection.
           </p>
         </div>
 
@@ -147,9 +181,12 @@ export function EditProductForm({ product }: EditProductFormProps) {
 
       <section className="space-y-4">
         <div>
-          <h2 className="text-base font-semibold text-foreground">Pricing & inventory</h2>
+          <h2 className="text-base font-semibold text-foreground">
+            Pricing & inventory
+          </h2>
           <p className="text-sm text-muted-foreground">
-            Price is entered in major units and stored as <code>priceCents</code> in the database.
+            Price is entered in major units and stored as{" "}
+            <code>priceCents</code> in the database.
           </p>
         </div>
 
@@ -206,10 +243,15 @@ export function EditProductForm({ product }: EditProductFormProps) {
 
         {existingImages.length > 0 && (
           <div className="space-y-2">
-            <Label className="text-xs text-muted-foreground">Current Images</Label>
+            <Label className="text-xs text-muted-foreground">
+              Current Images
+            </Label>
             <div className="flex flex-wrap gap-3">
               {existingImages.map((url, idx) => (
-                <div key={idx} className="relative group size-20 rounded-md border overflow-hidden">
+                <div
+                  key={idx}
+                  className="relative group size-20 rounded-md border overflow-hidden"
+                >
                   <Image
                     src={url}
                     alt="Product"

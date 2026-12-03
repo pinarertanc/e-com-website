@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { TopNavBar } from "@/components/storefront/TopNavBar";
 import { MobileBottomNav } from "@/components/storefront/MobileBottomNavBar";
 
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://hurc.com"), 
+  metadataBase: new URL("https://hurc.com"),
   title: {
     default: "Hurç | Çocuk Eşyalarını Paraya Çevir, Evde Yer Aç",
     template: "%s | Hurç",
@@ -20,12 +19,11 @@ export const metadata: Metadata = {
 };
 
 export default async function StoreFrontLayout({ children }: LayoutProps<"/">) {
-  
-    return (
-        <>
-        <TopNavBar/>
-         {children}
-        <MobileBottomNav/>
-        </>
-      );
+  return (
+    <>
+      <TopNavBar />
+      {children}
+      <MobileBottomNav />
+    </>
+  );
 }

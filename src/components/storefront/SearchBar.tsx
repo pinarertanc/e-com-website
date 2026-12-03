@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -65,12 +65,15 @@ export function SearchBar() {
 
   const filteredCategories = CATEGORIES.filter((category) =>
     category.name
-      .toLocaleLowerCase('tr-TR')
-      .includes(query.trim().toLocaleLowerCase('tr-TR'))
+      .toLocaleLowerCase("tr-TR")
+      .includes(query.trim().toLocaleLowerCase("tr-TR")),
   );
 
   return (
-    <div ref={searchContainerRef} className="w-full relative flex items-center gap-2">
+    <div
+      ref={searchContainerRef}
+      className="w-full relative flex items-center gap-2"
+    >
       <div className="relative flex items-center flex-1">
         <Search className="absolute left-3.5 w-4 h-4 text-primary pointer-events-none z-10" />
         <input
@@ -103,16 +106,18 @@ export function SearchBar() {
         {open && (
           <div className="absolute top-full left-0 right-0 mt-2 z-50 p-2 rounded-2xl border border-border shadow-xl bg-popover text-popover-foreground animate-in fade-in-0 zoom-in-95 duration-100">
             <div className="max-h-[260px] overflow-y-auto flex flex-col gap-1">
-              
               <MutedText className="text-[10px] font-bold uppercase tracking-wider px-3 py-1 block">
-                {query.trim() === "" ? "Popüler Kategoriler" : "Eşleşen Kategoriler"}
+                {query.trim() === ""
+                  ? "Popüler Kategoriler"
+                  : "Eşleşen Kategoriler"}
               </MutedText>
 
               {filteredCategories.length === 0 ? (
                 <div className="py-4 text-center">
                   <MutedText className="text-xs">
                     Aradığın kategori bulunamadı. Genel arama yapmak için{" "}
-                    <span className="font-semibold text-primary">Enter</span>'a basabilirsin.
+                    <span className="font-semibold text-primary">Enter</span>'a
+                    basabilirsin.
                   </MutedText>
                 </div>
               ) : (
@@ -137,7 +142,7 @@ export function SearchBar() {
           onClick={handleCancel}
           type="button"
           variant="ghost"
-          className="w-full pl-10 pr-9 py-2 text-sm rounded-full bg-secondary/60 dark:bg-secondary/80 border border-border dark:border-primary/25 text-foreground placeholder:text-muted-foreground/70 transition-all focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)] focus:shadow-md focus:shadow-primary/20"
+          className="shrink-0 rounded-full px-3 h-9 text-xs py-2 text-sm rounded-full bg-secondary/60 dark:bg-secondary/80 border border-border dark:border-primary/25 text-foreground placeholder:text-muted-foreground/70 transition-all focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)] focus:shadow-md focus:shadow-primary/20"
         >
           Vazgeç
         </Button>

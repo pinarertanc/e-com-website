@@ -11,8 +11,20 @@ import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { ACCEPTED_IMAGE_ACCEPT_ATTR, MAX_IMAGE_MB } from "@/lib/product-images";
 import { Currency, EU_CURRENCY_OPTIONS } from "@/types/currency";
-import { PRODUCT_CATEGORY_OPTIONS, ProductCategory, ProductCondition, CONDITION_OPTIONS, AGE_GROUP_OPTIONS, AgeGroup } from "@/types/product";
-import { createProduct, CreateProductFieldErrors, CreateProductFormValues, CreateProductState } from "../../app/(require-admin)/admin/products/new/action";
+import {
+  PRODUCT_CATEGORY_OPTIONS,
+  ProductCategory,
+  ProductCondition,
+  CONDITION_OPTIONS,
+  AGE_GROUP_OPTIONS,
+  AgeGroup,
+} from "@/types/product";
+import {
+  createProduct,
+  CreateProductFieldErrors,
+  CreateProductFormValues,
+  CreateProductState,
+} from "../../app/(require-admin)/admin/products/new/action";
 
 const initialValues: CreateProductFormValues = {
   name: "",
@@ -39,7 +51,8 @@ export function CreateProductForm() {
     FormData
   >(createProduct, null);
 
-  const values = state && !state.success ? (state.values ?? initialValues) : initialValues;
+  const values =
+    state && !state.success ? (state.values ?? initialValues) : initialValues;
   const fieldErrors = state && !state.success ? state.fieldErrors : undefined;
   const formKey =
     state && !state.success && state.values
@@ -49,13 +62,18 @@ export function CreateProductForm() {
   if (state?.success) {
     return (
       <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
-        <h2 className="text-lg font-semibold text-foreground">Product created</h2>
+        <h2 className="text-lg font-semibold text-foreground">
+          Product created
+        </h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The product was saved to MongoDB and images were uploaded to Vercel Blob.
+          The product was saved to MongoDB and images were uploaded to Vercel
+          Blob.
         </p>
         <p className="mt-4 text-sm">
           Product ID:{" "}
-          <code className="rounded bg-muted px-1.5 py-0.5 text-xs">{state.productId}</code>
+          <code className="rounded bg-muted px-1.5 py-0.5 text-xs">
+            {state.productId}
+          </code>
         </p>
         <div className="mt-6 flex gap-3">
           <Button asChild>
@@ -70,12 +88,7 @@ export function CreateProductForm() {
   }
 
   return (
-    <form
-      key={formKey}
-      action={formAction}
-      className="space-y-8"
-      
-    >
+    <form key={formKey} action={formAction} className="space-y-8">
       {state && !state.success ? (
         <div
           role="alert"
@@ -87,9 +100,12 @@ export function CreateProductForm() {
 
       <section className="space-y-4">
         <div>
-          <h2 className="text-base font-semibold text-foreground">Basic details</h2>
+          <h2 className="text-base font-semibold text-foreground">
+            Basic details
+          </h2>
           <p className="text-sm text-muted-foreground">
-            Core product information stored in the <code>products</code> collection.
+            Core product information stored in the <code>products</code>{" "}
+            collection.
           </p>
         </div>
 
@@ -178,40 +194,40 @@ export function CreateProductForm() {
             error={fieldError(fieldErrors, "condition")}
             className="sm:col-span-1"
           >
-            
             <div className="flex flex-wrap gap-4 pt-2">
-
-              {CONDITION_OPTIONS.map((option)=> (
+              {CONDITION_OPTIONS.map((option) => (
                 <Label
-                key={option.value}
-                className="flex items-center gap-2 cursor-pointer text-sm font-medium"
+                  key={option.value}
+                  className="flex items-center gap-2 cursor-pointer text-sm font-medium"
                 >
                   <Input
-                  type="radio"
-                  name="condition"
-                  value={option.value}
-                  defaultChecked={values.condition ? values.condition === option.value : option.value === ProductCondition.NEW}
-                  required
-                  className="h-4 w-4 text-primary focus:ring-primary border-primary accent-primary"
-                  >
-                  </Input>
-                   {option.label}
+                    type="radio"
+                    name="condition"
+                    value={option.value}
+                    defaultChecked={
+                      values.condition
+                        ? values.condition === option.value
+                        : option.value === ProductCondition.NEW
+                    }
+                    required
+                    className="h-4 w-4 text-primary focus:ring-primary border-primary accent-primary"
+                  ></Input>
+                  {option.label}
                 </Label>
               ))}
             </div>
           </FormField>
-
-
-
-
         </div>
       </section>
 
       <section className="space-y-4">
         <div>
-          <h2 className="text-base font-semibold text-foreground">Pricing & inventory</h2>
+          <h2 className="text-base font-semibold text-foreground">
+            Pricing & inventory
+          </h2>
           <p className="text-sm text-muted-foreground">
-            Price is entered in major units and stored as <code>priceCents</code> in the database.
+            Price is entered in major units and stored as{" "}
+            <code>priceCents</code> in the database.
           </p>
         </div>
 
@@ -283,8 +299,8 @@ export function CreateProductForm() {
         <div>
           <h2 className="text-base font-semibold text-foreground">Images</h2>
           <p className="text-sm text-muted-foreground">
-            Files are uploaded to Vercel Blob; only the returned URLs are saved on
-            the product. Max {MAX_IMAGE_MB} MB per image.
+            Files are uploaded to Vercel Blob; only the returned URLs are saved
+            on the product. Max {MAX_IMAGE_MB} MB per image.
           </p>
         </div>
 
@@ -307,9 +323,12 @@ export function CreateProductForm() {
 
       <section className="space-y-4">
         <div>
-          <h2 className="text-base font-semibold text-foreground">Visibility</h2>
+          <h2 className="text-base font-semibold text-foreground">
+            Visibility
+          </h2>
           <p className="text-sm text-muted-foreground">
-            Inactive products stay in the database but can be hidden from the storefront later.
+            Inactive products stay in the database but can be hidden from the
+            storefront later.
           </p>
         </div>
 
@@ -335,4 +354,3 @@ export function CreateProductForm() {
     </form>
   );
 }
-

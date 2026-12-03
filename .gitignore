@@ -42,3 +42,9 @@ next-env.d.ts
 node_modules/
 dist/
 .env
+
+# AI Tools
+.agents/
+.claude/
+.cursor/
+.devin/

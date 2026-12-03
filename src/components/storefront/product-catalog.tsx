@@ -1,14 +1,18 @@
 import { Suspense } from "react";
 
 import { ProductFilters } from "@/components/storefront/product-filters";
-import { ProductGrid, ProductGridSkeleton } from "@/components/storefront/product-grid";
+import {
+  ProductGrid,
+  ProductGridSkeleton,
+} from "@/components/storefront/product-grid";
 import { parseStorefrontFilters } from "@/lib/products";
 type ProductCatalogProps = {
   searchParams: Record<string, string | string[] | undefined>;
 };
 
 export async function ProductCatalog({ searchParams }: ProductCatalogProps) {
-  const { categoryValue, sortValue } = await parseStorefrontFilters(searchParams);
+  const { categoryValue, sortValue } =
+    await parseStorefrontFilters(searchParams);
 
   return (
     <div className="space-y-6">
@@ -26,7 +30,14 @@ export async function ProductCatalog({ searchParams }: ProductCatalogProps) {
         The key resets this boundary when category/sort change so users see a fresh
         loading state instead of stale products while the new query runs.
       */}
-      <Suspense fallback={<div className="flex gap-3"><div className="h-9 w-52 animate-pulse rounded-lg bg-muted" /><div className="h-9 w-52 animate-pulse rounded-lg bg-muted" /></div>}>
+      <Suspense
+        fallback={
+          <div className="flex gap-3">
+            <div className="h-9 w-52 animate-pulse rounded-lg bg-muted" />
+            <div className="h-9 w-52 animate-pulse rounded-lg bg-muted" />
+          </div>
+        }
+      >
         <ProductFilters category={categoryValue} sort={sortValue} />
       </Suspense>
       <Suspense

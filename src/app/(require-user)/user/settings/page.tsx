@@ -1,6 +1,12 @@
-import { getSessionUser } from "@/lib/auth0"; 
+import { getSessionUser } from "@/lib/auth0";
 import { ProfileForm } from "@/components/user/UserSettingsForm";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Shield, MapPin } from "lucide-react";
 import { MutedText, PageTitle, BodyText } from "@/components/typography";
@@ -9,7 +15,12 @@ export default async function UserSettingsPage() {
   const user = await getSessionUser();
 
   const userInitials = user?.name
-    ? user.name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
+    ? user.name
+        .split(" ")
+        .map((n) => n[0])
+        .join("")
+        .toUpperCase()
+        .slice(0, 2)
     : "H";
 
   return (
@@ -17,17 +28,19 @@ export default async function UserSettingsPage() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-border">
         <div className="flex items-center gap-4">
           <Avatar className="w-16 h-16 border-2 border-primary/20 shadow-md">
-            <AvatarImage src={user?.picture || ""} alt={user?.name || "Profil"} />
+            <AvatarImage
+              src={user?.picture || ""}
+              alt={user?.name || "Profil"}
+            />
             <AvatarFallback className="bg-primary text-primary-foreground font-bold text-lg">
               {userInitials}
             </AvatarFallback>
           </Avatar>
           <div>
-            <PageTitle>
-              Hesap Ayarları
-            </PageTitle>
+            <PageTitle>Hesap Ayarları</PageTitle>
             <MutedText>
-              Profil bilgilerinizi, teslimat adresinizi ve bildirim tercihlerinizi yönetin.
+              Profil bilgilerinizi, teslimat adresinizi ve bildirim
+              tercihlerinizi yönetin.
             </MutedText>
           </div>
         </div>
@@ -49,9 +62,7 @@ export default async function UserSettingsPage() {
               <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block mb-1">
                 Ad Soyad
               </label>
-              <BodyText>
-                {user?.name || "Belirtilmedi"}
-              </BodyText>
+              <BodyText>{user?.name || "Belirtilmedi"}</BodyText>
             </div>
             <div>
               <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block mb-1">
@@ -71,14 +82,14 @@ export default async function UserSettingsPage() {
               Teslimat & İletişim Bilgileri
             </CardTitle>
             <CardDescription>
-              Hurç alışverişleriniz ve ilan teslimatlarınız için kullanılacak adres detayları.
+              Hurç alışverişleriniz ve ilan teslimatlarınız için kullanılacak
+              adres detayları.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <ProfileForm user={user} />
           </CardContent>
         </Card>
-
       </div>
     </div>
   );

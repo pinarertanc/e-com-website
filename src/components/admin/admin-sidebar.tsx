@@ -2,12 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  LayoutGrid,
-  PackagePlus,
-  ShoppingBag,
-  Users,
-} from "lucide-react";
+import { LayoutGrid, PackagePlus, ShoppingBag, Users } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 

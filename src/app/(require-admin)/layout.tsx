@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   description: "Admin ecommerce platform",
   robots: {
     index: false,
-    follow: false
-  }
+    follow: false,
+  },
 };
 
 export default async function AdminLayout({
@@ -21,11 +21,11 @@ export default async function AdminLayout({
 
   return (
     <>
-    <AdminNavbar/>
-    <div className="flex min-h-[calc(100vh-3.5rem)] flex-1">
-      <AdminSidebar />
-      <div className="flex-1 overflow-auto">{children}</div>
-    </div>
+      <AdminNavbar />
+      <div className="flex min-h-[calc(100vh-3.5rem)] flex-1">
+        <AdminSidebar />
+        <div className="flex-1 overflow-auto">{children}</div>
+      </div>
     </>
   );
 }

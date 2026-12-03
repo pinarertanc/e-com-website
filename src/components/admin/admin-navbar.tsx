@@ -47,31 +47,39 @@ export async function AdminNavbar() {
                 </Button>
               ) : null}
 
-              <Separator orientation="vertical" className="hidden h-6 sm:block" />
+              <Separator
+                orientation="vertical"
+                className="hidden h-6 sm:block"
+              />
 
               <DropdownMenu>
                 <DropdownMenuTrigger
-                className={buttonVariants({ variant: "ghost", size: "sm", className: "gap-2 px-2" })} >
-                  
-                    <Avatar size="sm">
-                      {user.picture ? (
-                        <AvatarImage src={user.picture} alt={displayName} />
-                      ) : null}
-                      <AvatarFallback>{initials}</AvatarFallback>
-                    </Avatar>
-                    <span className="hidden max-w-40 truncate sm:inline">
-                      {displayName}
-                    </span>
-          
+                  className={buttonVariants({
+                    variant: "ghost",
+                    size: "sm",
+                    className: "gap-2 px-2",
+                  })}
+                >
+                  <Avatar size="sm">
+                    {user.picture ? (
+                      <AvatarImage src={user.picture} alt={displayName} />
+                    ) : null}
+                    <AvatarFallback>{initials}</AvatarFallback>
+                  </Avatar>
+                  <span className="hidden max-w-40 truncate sm:inline">
+                    {displayName}
+                  </span>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-48">
                   <DropdownMenuGroup>
-                  <DropdownMenuLabel className="font-normal">
-                    <p className="text-sm font-medium">{displayName}</p>
-                    {user.email ? (
-                      <p className="text-xs text-muted-foreground">{user.email}</p>
-                    ) : null}
-                  </DropdownMenuLabel>
+                    <DropdownMenuLabel className="font-normal">
+                      <p className="text-sm font-medium">{displayName}</p>
+                      {user.email ? (
+                        <p className="text-xs text-muted-foreground">
+                          {user.email}
+                        </p>
+                      ) : null}
+                    </DropdownMenuLabel>
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem asChild>
