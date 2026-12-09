@@ -35,7 +35,7 @@
     "@prisma/cli-engine": "^0.7.0",
     "@prisma/client": "^7.10.0",
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
+    "@types/node": "^20.19.43",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
