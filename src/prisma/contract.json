@@ -407,6 +407,13 @@
                   "kind": "scalar"
                 }
               },
+              "auth0_id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
               "city": {
                 "nullable": true,
                 "type": {
@@ -436,14 +443,14 @@
                 }
               },
               "firstName": {
-                "nullable": false,
+                "nullable": true,
                 "type": {
                   "codecId": "mongo/string@1",
                   "kind": "scalar"
                 }
               },
               "lastName": {
-                "nullable": false,
+                "nullable": true,
                 "type": {
                   "codecId": "mongo/string@1",
                   "kind": "scalar"
@@ -717,6 +724,16 @@
                   ],
                   "kind": "mongo-index",
                   "unique": true
+                },
+                {
+                  "keys": [
+                    {
+                      "direction": 1,
+                      "field": "auth0_id"
+                    }
+                  ],
+                  "kind": "mongo-index",
+                  "unique": true
                 }
               ],
               "kind": "mongo-collection",
@@ -727,6 +744,9 @@
                   "properties": {
                     "_id": {
                       "bsonType": "objectId"
+                    },
+                    "auth0_id": {
+                      "bsonType": "string"
                     },
                     "city": {
                       "bsonType": [
@@ -747,10 +767,16 @@
                       "bsonType": "string"
                     },
                     "firstName": {
-                      "bsonType": "string"
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "lastName": {
-                      "bsonType": "string"
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "password": {
                       "bsonType": "string"
@@ -780,10 +806,9 @@
                   },
                   "required": [
                     "_id",
+                    "auth0_id",
                     "createdAt",
                     "email",
-                    "firstName",
-                    "lastName",
                     "password",
                     "role",
                     "updatedAt"
@@ -849,7 +874,7 @@
         "kind": "mongo-database"
       }
     },
-    "storageHash": "3e34426a4977e98cb284d703665b860cd563ae8edcc945272a13b48eac032773"
+    "storageHash": "7f9e3e2edf62dbc0aeeecf90dfd60cbb947eeb621a92f3cac9040856ed08db98"
   },
   "capabilities": {},
   "extensions": {},
