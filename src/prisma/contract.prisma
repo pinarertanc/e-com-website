@@ -1,4 +1,64 @@
 // use prisma-8
+enum Role {
+  USER
+  ADMIN
+}
+
+enum Currency {
+  EUR
+  GBP
+  USD
+  TRY
+}
+
+enum Category {
+  STROLLERS_AND_CARRIERS
+  CLOTHING_AND_SHOES
+  NURSERY_AND_FURNITURE
+  FEEDING_AND_CARE
+  TOYS_AND_BOOKS
+  MATERNITY_AND_MOM
+  OTHER
+}
+
+enum ProductCondition {
+  NEW
+  LIKE_NEW
+  USED
+}
+
+enum AgeGroup {
+  NEWBORN
+  BABY_3_12M
+  TODDLER_1_3Y
+  KIDS_3_6Y
+  KIDS_6_12Y
+  MATERNITY
+}
+
+enum OrderStatus {
+  PENDING      // Sipariş/oturum oluşturuldu, ödeme bekleniyor
+  PAID             // Ödeme başarıyla tamamlandı (checkout.session.completed)
+  EXPIRED        // Ödeme süresi doldu (checkout.session.expired)
+  CANCELLED  // Kullanıcı veya sistem tarafından iptal edildi
+  REFUNDED     // Ücret iadesi yapıldı (charge.refunded)
+}
+
+enum ShippingStatus {
+  NOT_SHIPPED         // Henüz kargolanmadı (hazırlanıyor)
+  SHIPPED             // Kargoya verildi
+  DELIVERED           // Teslim edildi
+}
+
+type Adress {
+  line1     String
+  city      String
+  postalCode  String
+  country   String
+
+}
+
+
 model Product {
   id          ObjectId         @id @map("_id")
   name        String           
@@ -22,6 +82,8 @@ model Product {
 
   createdAt   Date
   updatedAt   Date
+
+  orderItems       OrderItem[]
 
   @@map("products")
 }
@@ -63,42 +125,37 @@ model User {
   createdAt         Date
   updatedAt         Date
 
+  orders            Order[]
+
   @@map("users")
 }
 
-enum Role {
-  USER
-  ADMIN
+model Order{
+  id                ObjectId  @id @map("_id")
+  createdAt         Date
+  updatedAt         Date
+  userId            String
+  user              User     @relation(fields: [userId], references: [id])
+  status            OrderStatus
+  shippingStatus    ShippingStatus
+  adress            Adress
+
+  orderItems       OrderItem[]
+
+  @@map("orders")
 }
 
-enum Currency {
-  EUR
-  GBP
-  USD
-  TRY
-}
+model OrderItem {
+  id                ObjectId  @id @map("_id")
+  createdAt         Date
+  updatedAt         Date
+  priceCents        Int32
+  currency          Currency
+  quantity          Int32
+  productId         ObjectId
+  product           Product    @relation(fields: [productId], references: [id])
+  orderId           ObjectId  
+  order             Order    @relation(fields: [orderId], references: [id])
 
-enum Category {
-  STROLLERS_AND_CARRIERS
-  CLOTHING_AND_SHOES
-  NURSERY_AND_FURNITURE
-  FEEDING_AND_CARE
-  TOYS_AND_BOOKS
-  MATERNITY_AND_MOM
-  OTHER
-}
-
-enum ProductCondition {
-  NEW
-  LIKE_NEW
-  USED
-}
-
-enum AgeGroup {
-  NEWBORN
-  BABY_3_12M
-  TODDLER_1_3Y
-  KIDS_3_6Y
-  KIDS_6_12Y
-  MATERNITY
+  @@map("order_items")
 }

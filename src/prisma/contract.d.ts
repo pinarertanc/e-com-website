@@ -18,13 +18,25 @@ import type {
 } from '@prisma/orm-mongo/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'7f9e3e2edf62dbc0aeeecf90dfd60cbb947eeb621a92f3cac9040856ed08db98'>;
+  StorageHashBase<'f28b3a9bd1a484f06d1c13a882a04da32a9565660820e51e9a3bc4a9fcc6e35e'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'251b3ce23f6c9f561892e7c1af9d2cc941a13d64ba1aa7226b90036b09568cc3'>;
 
 export type CodecTypes = MongoCodecTypes;
 
+export type AdressOutput = {
+  readonly city: CodecTypes['mongo/string@1']['output'];
+  readonly country: CodecTypes['mongo/string@1']['output'];
+  readonly line1: CodecTypes['mongo/string@1']['output'];
+  readonly postalCode: CodecTypes['mongo/string@1']['output'];
+};
+export type AdressInput = {
+  readonly city: CodecTypes['mongo/string@1']['input'];
+  readonly country: CodecTypes['mongo/string@1']['input'];
+  readonly line1: CodecTypes['mongo/string@1']['input'];
+  readonly postalCode: CodecTypes['mongo/string@1']['input'];
+};
 export type FieldOutputTypes = {
   readonly __unbound__: {
     readonly CartItem: {
@@ -34,6 +46,25 @@ export type FieldOutputTypes = {
       readonly quantity: CodecTypes['mongo/int32@1']['output'];
       readonly updatedAt: CodecTypes['mongo/date@1']['output'];
       readonly userId: CodecTypes['mongo/string@1']['output'];
+    };
+    readonly Order: {
+      readonly _id: CodecTypes['mongo/objectId@1']['output'];
+      readonly adress: AdressOutput;
+      readonly createdAt: CodecTypes['mongo/date@1']['output'];
+      readonly shippingStatus: 'NOT_SHIPPED' | 'SHIPPED' | 'DELIVERED';
+      readonly status: 'PENDING' | 'PAID' | 'EXPIRED' | 'CANCELLED' | 'REFUNDED';
+      readonly updatedAt: CodecTypes['mongo/date@1']['output'];
+      readonly userId: CodecTypes['mongo/string@1']['output'];
+    };
+    readonly OrderItem: {
+      readonly _id: CodecTypes['mongo/objectId@1']['output'];
+      readonly createdAt: CodecTypes['mongo/date@1']['output'];
+      readonly currency: 'EUR' | 'GBP' | 'USD' | 'TRY';
+      readonly orderId: CodecTypes['mongo/objectId@1']['output'];
+      readonly priceCents: CodecTypes['mongo/int32@1']['output'];
+      readonly productId: CodecTypes['mongo/objectId@1']['output'];
+      readonly quantity: CodecTypes['mongo/int32@1']['output'];
+      readonly updatedAt: CodecTypes['mongo/date@1']['output'];
     };
     readonly Product: {
       readonly _id: CodecTypes['mongo/objectId@1']['output'];
@@ -87,6 +118,25 @@ export type FieldInputTypes = {
       readonly quantity: CodecTypes['mongo/int32@1']['input'];
       readonly updatedAt: CodecTypes['mongo/date@1']['input'];
       readonly userId: CodecTypes['mongo/string@1']['input'];
+    };
+    readonly Order: {
+      readonly _id: CodecTypes['mongo/objectId@1']['input'];
+      readonly adress: AdressInput;
+      readonly createdAt: CodecTypes['mongo/date@1']['input'];
+      readonly shippingStatus: 'NOT_SHIPPED' | 'SHIPPED' | 'DELIVERED';
+      readonly status: 'PENDING' | 'PAID' | 'EXPIRED' | 'CANCELLED' | 'REFUNDED';
+      readonly updatedAt: CodecTypes['mongo/date@1']['input'];
+      readonly userId: CodecTypes['mongo/string@1']['input'];
+    };
+    readonly OrderItem: {
+      readonly _id: CodecTypes['mongo/objectId@1']['input'];
+      readonly createdAt: CodecTypes['mongo/date@1']['input'];
+      readonly currency: 'EUR' | 'GBP' | 'USD' | 'TRY';
+      readonly orderId: CodecTypes['mongo/objectId@1']['input'];
+      readonly priceCents: CodecTypes['mongo/int32@1']['input'];
+      readonly productId: CodecTypes['mongo/objectId@1']['input'];
+      readonly quantity: CodecTypes['mongo/int32@1']['input'];
+      readonly updatedAt: CodecTypes['mongo/date@1']['input'];
     };
     readonly Product: {
       readonly _id: CodecTypes['mongo/objectId@1']['input'];
@@ -144,6 +194,31 @@ export namespace Models {
     user: unbound_User;
     readonly [RelationKeys]?: 'product' | 'user';
   };
+  export type unbound_Order = {
+    _id: CodecTypes['mongo/objectId@1']['output'];
+    adress: AdressOutput;
+    createdAt: CodecTypes['mongo/date@1']['output'];
+    shippingStatus: 'NOT_SHIPPED' | 'SHIPPED' | 'DELIVERED';
+    status: 'PENDING' | 'PAID' | 'EXPIRED' | 'CANCELLED' | 'REFUNDED';
+    updatedAt: CodecTypes['mongo/date@1']['output'];
+    userId: CodecTypes['mongo/string@1']['output'];
+    orderItems: unbound_OrderItem[];
+    user: unbound_User;
+    readonly [RelationKeys]?: 'orderItems' | 'user';
+  };
+  export type unbound_OrderItem = {
+    _id: CodecTypes['mongo/objectId@1']['output'];
+    createdAt: CodecTypes['mongo/date@1']['output'];
+    currency: 'EUR' | 'GBP' | 'USD' | 'TRY';
+    orderId: CodecTypes['mongo/objectId@1']['output'];
+    priceCents: CodecTypes['mongo/int32@1']['output'];
+    productId: CodecTypes['mongo/objectId@1']['output'];
+    quantity: CodecTypes['mongo/int32@1']['output'];
+    updatedAt: CodecTypes['mongo/date@1']['output'];
+    order: unbound_Order;
+    product: unbound_Product;
+    readonly [RelationKeys]?: 'order' | 'product';
+  };
   export type unbound_Product = {
     _id: CodecTypes['mongo/objectId@1']['output'];
     ageGroup:
@@ -170,8 +245,9 @@ export namespace Models {
     stripeProductId: CodecTypes['mongo/string@1']['output'];
     updatedAt: CodecTypes['mongo/date@1']['output'];
     cartItems: unbound_CartItem[];
+    orderItems: unbound_OrderItem[];
     seller: unbound_User;
-    readonly [RelationKeys]?: 'cartItems' | 'seller';
+    readonly [RelationKeys]?: 'cartItems' | 'orderItems' | 'seller';
   };
   export type unbound_User = {
     _id: CodecTypes['mongo/objectId@1']['output'];
@@ -188,14 +264,17 @@ export namespace Models {
     role: 'USER' | 'ADMIN';
     updatedAt: CodecTypes['mongo/date@1']['output'];
     cartItem: unbound_CartItem[];
+    orders: unbound_Order[];
     products: unbound_Product[];
-    readonly [RelationKeys]?: 'cartItem' | 'products';
+    readonly [RelationKeys]?: 'cartItem' | 'orders' | 'products';
   };
 }
 
 export declare const models: {
   __unbound__: {
     CartItem: Models.unbound_CartItem;
+    Order: Models.unbound_Order;
+    OrderItem: Models.unbound_OrderItem;
     Product: Models.unbound_Product;
     User: Models.unbound_User;
   };
@@ -240,6 +319,93 @@ type ContractBase = Omit<
                     'createdAt',
                     'productId',
                     'quantity',
+                    'updatedAt',
+                    'userId',
+                  ];
+                };
+                readonly kind: 'mongo-validator';
+                readonly validationAction: 'error';
+                readonly validationLevel: 'strict';
+              };
+            };
+            readonly order_items: {
+              readonly kind: 'mongo-collection';
+              readonly validator: {
+                readonly jsonSchema: {
+                  readonly additionalProperties: false;
+                  readonly bsonType: 'object';
+                  readonly properties: {
+                    readonly _id: { readonly bsonType: 'objectId' };
+                    readonly createdAt: { readonly bsonType: 'date' };
+                    readonly currency: {
+                      readonly bsonType: 'string';
+                      readonly enum: readonly ['EUR', 'GBP', 'USD', 'TRY'];
+                    };
+                    readonly orderId: { readonly bsonType: 'objectId' };
+                    readonly priceCents: { readonly bsonType: 'int' };
+                    readonly productId: { readonly bsonType: 'objectId' };
+                    readonly quantity: { readonly bsonType: 'int' };
+                    readonly updatedAt: { readonly bsonType: 'date' };
+                  };
+                  readonly required: readonly [
+                    '_id',
+                    'createdAt',
+                    'currency',
+                    'orderId',
+                    'priceCents',
+                    'productId',
+                    'quantity',
+                    'updatedAt',
+                  ];
+                };
+                readonly kind: 'mongo-validator';
+                readonly validationAction: 'error';
+                readonly validationLevel: 'strict';
+              };
+            };
+            readonly orders: {
+              readonly kind: 'mongo-collection';
+              readonly validator: {
+                readonly jsonSchema: {
+                  readonly additionalProperties: false;
+                  readonly bsonType: 'object';
+                  readonly properties: {
+                    readonly _id: { readonly bsonType: 'objectId' };
+                    readonly adress: {
+                      readonly additionalProperties: false;
+                      readonly bsonType: 'object';
+                      readonly properties: {
+                        readonly city: { readonly bsonType: 'string' };
+                        readonly country: { readonly bsonType: 'string' };
+                        readonly line1: { readonly bsonType: 'string' };
+                        readonly postalCode: { readonly bsonType: 'string' };
+                      };
+                      readonly required: readonly ['city', 'country', 'line1', 'postalCode'];
+                    };
+                    readonly createdAt: { readonly bsonType: 'date' };
+                    readonly shippingStatus: {
+                      readonly bsonType: 'string';
+                      readonly enum: readonly ['NOT_SHIPPED', 'SHIPPED', 'DELIVERED'];
+                    };
+                    readonly status: {
+                      readonly bsonType: 'string';
+                      readonly enum: readonly [
+                        'PENDING',
+                        'PAID',
+                        'EXPIRED',
+                        'CANCELLED',
+                        'REFUNDED',
+                      ];
+                    };
+                    readonly updatedAt: { readonly bsonType: 'date' };
+                    readonly userId: { readonly bsonType: 'string' };
+                  };
+                  readonly required: readonly [
+                    '_id',
+                    'adress',
+                    'createdAt',
+                    'shippingStatus',
+                    'status',
                     'updatedAt',
                     'userId',
                   ];
@@ -393,6 +559,11 @@ type ContractBase = Omit<
       readonly namespace: '__unbound__' & NamespaceId;
       readonly model: 'CartItem';
     };
+    readonly order_items: {
+      readonly namespace: '__unbound__' & NamespaceId;
+      readonly model: 'OrderItem';
+    };
+    readonly orders: { readonly namespace: '__unbound__' & NamespaceId; readonly model: 'Order' };
     readonly products: {
       readonly namespace: '__unbound__' & NamespaceId;
       readonly model: 'Product';
@@ -457,6 +628,127 @@ type ContractBase = Omit<
               };
             };
             readonly storage: { readonly collection: 'cart_items' };
+          };
+          readonly Order: {
+            readonly fields: {
+              readonly _id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+              readonly adress: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'valueObject'; readonly name: 'Adress' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+              readonly shippingStatus: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly status: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+              readonly userId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+            };
+            readonly relations: {
+              readonly orderItems: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'OrderItem';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['_id'];
+                  readonly targetFields: readonly ['orderId'];
+                };
+              };
+              readonly user: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'User';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['_id'];
+                };
+              };
+            };
+            readonly storage: { readonly collection: 'orders' };
+          };
+          readonly OrderItem: {
+            readonly fields: {
+              readonly _id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+              readonly currency: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly orderId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+              readonly priceCents: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/int32@1' };
+              };
+              readonly productId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+              readonly quantity: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/int32@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+            };
+            readonly relations: {
+              readonly order: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'Order';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['orderId'];
+                  readonly targetFields: readonly ['_id'];
+                };
+              };
+              readonly product: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'Product';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['productId'];
+                  readonly targetFields: readonly ['_id'];
+                };
+              };
+            };
+            readonly storage: { readonly collection: 'order_items' };
           };
           readonly Product: {
             readonly fields: {
@@ -531,6 +823,17 @@ type ContractBase = Omit<
                 readonly to: {
                   readonly namespace: '__unbound__' & NamespaceId;
                   readonly model: 'CartItem';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['_id'];
+                  readonly targetFields: readonly ['productId'];
+                };
+              };
+              readonly orderItems: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'OrderItem';
                 };
                 readonly cardinality: '1:N';
                 readonly on: {
@@ -620,6 +923,17 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['userId'];
                 };
               };
+              readonly orders: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'Order';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['_id'];
+                  readonly targetFields: readonly ['userId'];
+                };
+              };
               readonly products: {
                 readonly to: {
                   readonly namespace: '__unbound__' & NamespaceId;
@@ -633,6 +947,28 @@ type ContractBase = Omit<
               };
             };
             readonly storage: { readonly collection: 'users' };
+          };
+        };
+        readonly valueObjects: {
+          readonly Adress: {
+            readonly fields: {
+              readonly city: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly country: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly line1: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly postalCode: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+            };
           };
         };
         readonly enum: {
@@ -668,6 +1004,16 @@ type ContractBase = Omit<
               { readonly name: 'TRY'; readonly value: 'TRY' },
             ];
           };
+          readonly OrderStatus: {
+            readonly codecId: 'mongo/string@1';
+            readonly members: readonly [
+              { readonly name: 'PENDING'; readonly value: 'PENDING' },
+              { readonly name: 'PAID'; readonly value: 'PAID' },
+              { readonly name: 'EXPIRED'; readonly value: 'EXPIRED' },
+              { readonly name: 'CANCELLED'; readonly value: 'CANCELLED' },
+              { readonly name: 'REFUNDED'; readonly value: 'REFUNDED' },
+            ];
+          };
           readonly ProductCondition: {
             readonly codecId: 'mongo/string@1';
             readonly members: readonly [
@@ -681,6 +1027,14 @@ type ContractBase = Omit<
             readonly members: readonly [
               { readonly name: 'USER'; readonly value: 'USER' },
               { readonly name: 'ADMIN'; readonly value: 'ADMIN' },
+            ];
+          };
+          readonly ShippingStatus: {
+            readonly codecId: 'mongo/string@1';
+            readonly members: readonly [
+              { readonly name: 'NOT_SHIPPED'; readonly value: 'NOT_SHIPPED' },
+              { readonly name: 'SHIPPED'; readonly value: 'SHIPPED' },
+              { readonly name: 'DELIVERED'; readonly value: 'DELIVERED' },
             ];
           };
         };
@@ -708,6 +1062,13 @@ type ContractBase = Omit<
             { readonly name: 'USD'; readonly value: 'USD' },
             { readonly name: 'TRY'; readonly value: 'TRY' },
           ];
+          readonly OrderStatus: readonly [
+            { readonly name: 'PENDING'; readonly value: 'PENDING' },
+            { readonly name: 'PAID'; readonly value: 'PAID' },
+            { readonly name: 'EXPIRED'; readonly value: 'EXPIRED' },
+            { readonly name: 'CANCELLED'; readonly value: 'CANCELLED' },
+            { readonly name: 'REFUNDED'; readonly value: 'REFUNDED' },
+          ];
           readonly ProductCondition: readonly [
             { readonly name: 'NEW'; readonly value: 'NEW' },
             { readonly name: 'LIKE_NEW'; readonly value: 'LIKE_NEW' },
@@ -717,6 +1078,11 @@ type ContractBase = Omit<
             { readonly name: 'USER'; readonly value: 'USER' },
             { readonly name: 'ADMIN'; readonly value: 'ADMIN' },
           ];
+          readonly ShippingStatus: readonly [
+            { readonly name: 'NOT_SHIPPED'; readonly value: 'NOT_SHIPPED' },
+            { readonly name: 'SHIPPED'; readonly value: 'SHIPPED' },
+            { readonly name: 'DELIVERED'; readonly value: 'DELIVERED' },
+          ];
         };
       };
     };
@@ -724,7 +1090,28 @@ type ContractBase = Omit<
   readonly capabilities: {};
   readonly extensions: {};
   readonly meta: {};
-
+  readonly valueObjects: {
+    readonly Adress: {
+      readonly fields: {
+        readonly city: {
+          readonly nullable: false;
+          readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+        };
+        readonly country: {
+          readonly nullable: false;
+          readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+        };
+        readonly line1: {
+          readonly nullable: false;
+          readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+        };
+        readonly postalCode: {
+          readonly nullable: false;
+          readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+        };
+      };
+    };
+  };
   readonly profileHash: ProfileHash;
 };
 

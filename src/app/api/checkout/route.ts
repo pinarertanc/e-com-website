@@ -3,11 +3,12 @@ import { headers } from "next/headers";
 import { stripe } from "@/lib/stripe";
 import { getSessionUser } from "@/lib/auth0";
 import { getCartItemsByUserId } from "@/lib/cart";
+import { findMongoUserIdByAuth0Id } from "@/lib/users";
 import { z } from "zod";
 
 const checkoutSchema = z.object({
-      cartItemIds: z.array(z.string().min(1)).min(1),
-    });
+  cartItemIds: z.array(z.string().min(1)).min(1),
+});
 
 export async function POST(request: Request) {
   try {
@@ -16,6 +17,14 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { error: "Oturum açmanız gerekiyor." },
         { status: 401 },
+      );
+    }
+
+    const mongoUserId = await findMongoUserIdByAuth0Id(user.sub);
+    if (!mongoUserId) {
+      return NextResponse.json(
+        { error: "Kullanıcı veritabanı kaydı bulunamadı." },
+        { status: 404 },
       );
     }
 
@@ -69,18 +78,17 @@ export async function POST(request: Request) {
     }
 
     const session = await stripe.checkout.sessions.create({
-      mode: "payment",
       line_items: itemsToPay.map((item) => ({
         price: item.product.stripePriceId!,
         quantity: item.quantity,
       })),
-
+      mode: "payment",
+      cancel_url: `${origin}/checkout/`,
+      success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       metadata: {
-        userId: user.sub,
-        cartItemIds: JSON.stringify(itemsToPay.map((item) => item.id)),
+        userId: mongoUserId,
+        cartItemIds: JSON.stringify(selectedCartItemIds),
       },
-      cancel_url: `${origin}/cart`,
-      success_url: `${origin}/user/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
     });
 
     if (!session.url) {
