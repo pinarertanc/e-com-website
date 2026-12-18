@@ -94,3 +94,29 @@ export async function upsertUserFromLogin(user: Auth0User) {
 
   return saved;
 }
+
+export async function updateUserProfile(
+  auth0Id: string,
+  data: {
+    phone: string;
+    city: string;
+    postalCode: string;
+    country: string;
+    line1: string;
+  },
+) {
+  const updated = await db.orm.users.where({ auth0_id: auth0Id }).update({
+    phone: data.phone,
+    city: data.city,
+    postalCode: data.postalCode,
+    country: data.country,
+    line1: data.line1,
+    updatedAt: new Date(),
+  });
+
+  if (!updated) {
+    throw new Error(`User not found for auth0_id: ${auth0Id}`);
+  }
+
+  return updated;
+}

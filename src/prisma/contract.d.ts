@@ -18,20 +18,20 @@ import type {
 } from '@prisma/orm-mongo/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'f28b3a9bd1a484f06d1c13a882a04da32a9565660820e51e9a3bc4a9fcc6e35e'>;
+  StorageHashBase<'83fc717c9e471a06462078a29e5df824cac3033953bec6d3007364f8ddfc3702'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'251b3ce23f6c9f561892e7c1af9d2cc941a13d64ba1aa7226b90036b09568cc3'>;
 
 export type CodecTypes = MongoCodecTypes;
 
-export type AdressOutput = {
+export type AddressOutput = {
   readonly city: CodecTypes['mongo/string@1']['output'];
   readonly country: CodecTypes['mongo/string@1']['output'];
   readonly line1: CodecTypes['mongo/string@1']['output'];
   readonly postalCode: CodecTypes['mongo/string@1']['output'];
 };
-export type AdressInput = {
+export type AddressInput = {
   readonly city: CodecTypes['mongo/string@1']['input'];
   readonly country: CodecTypes['mongo/string@1']['input'];
   readonly line1: CodecTypes['mongo/string@1']['input'];
@@ -49,7 +49,8 @@ export type FieldOutputTypes = {
     };
     readonly Order: {
       readonly _id: CodecTypes['mongo/objectId@1']['output'];
-      readonly adress: AdressOutput;
+      readonly address: AddressOutput;
+      readonly checkoutSessionId: CodecTypes['mongo/string@1']['output'];
       readonly createdAt: CodecTypes['mongo/date@1']['output'];
       readonly shippingStatus: 'NOT_SHIPPED' | 'SHIPPED' | 'DELIVERED';
       readonly status: 'PENDING' | 'PAID' | 'EXPIRED' | 'CANCELLED' | 'REFUNDED';
@@ -96,13 +97,15 @@ export type FieldOutputTypes = {
       readonly _id: CodecTypes['mongo/objectId@1']['output'];
       readonly auth0_id: CodecTypes['mongo/string@1']['output'];
       readonly city: CodecTypes['mongo/string@1']['output'] | null;
+      readonly country: CodecTypes['mongo/string@1']['output'] | null;
       readonly createdAt: CodecTypes['mongo/date@1']['output'];
-      readonly district: CodecTypes['mongo/string@1']['output'] | null;
       readonly email: CodecTypes['mongo/string@1']['output'];
       readonly firstName: CodecTypes['mongo/string@1']['output'] | null;
       readonly lastName: CodecTypes['mongo/string@1']['output'] | null;
+      readonly line1: CodecTypes['mongo/string@1']['output'] | null;
       readonly password: CodecTypes['mongo/string@1']['output'];
       readonly phone: CodecTypes['mongo/string@1']['output'] | null;
+      readonly postalCode: CodecTypes['mongo/string@1']['output'] | null;
       readonly profilePictureUrl: CodecTypes['mongo/string@1']['output'] | null;
       readonly role: 'USER' | 'ADMIN';
       readonly updatedAt: CodecTypes['mongo/date@1']['output'];
@@ -121,7 +124,8 @@ export type FieldInputTypes = {
     };
     readonly Order: {
       readonly _id: CodecTypes['mongo/objectId@1']['input'];
-      readonly adress: AdressInput;
+      readonly address: AddressInput;
+      readonly checkoutSessionId: CodecTypes['mongo/string@1']['input'];
       readonly createdAt: CodecTypes['mongo/date@1']['input'];
       readonly shippingStatus: 'NOT_SHIPPED' | 'SHIPPED' | 'DELIVERED';
       readonly status: 'PENDING' | 'PAID' | 'EXPIRED' | 'CANCELLED' | 'REFUNDED';
@@ -168,13 +172,15 @@ export type FieldInputTypes = {
       readonly _id: CodecTypes['mongo/objectId@1']['input'];
       readonly auth0_id: CodecTypes['mongo/string@1']['input'];
       readonly city: CodecTypes['mongo/string@1']['input'] | null;
+      readonly country: CodecTypes['mongo/string@1']['input'] | null;
       readonly createdAt: CodecTypes['mongo/date@1']['input'];
-      readonly district: CodecTypes['mongo/string@1']['input'] | null;
       readonly email: CodecTypes['mongo/string@1']['input'];
       readonly firstName: CodecTypes['mongo/string@1']['input'] | null;
       readonly lastName: CodecTypes['mongo/string@1']['input'] | null;
+      readonly line1: CodecTypes['mongo/string@1']['input'] | null;
       readonly password: CodecTypes['mongo/string@1']['input'];
       readonly phone: CodecTypes['mongo/string@1']['input'] | null;
+      readonly postalCode: CodecTypes['mongo/string@1']['input'] | null;
       readonly profilePictureUrl: CodecTypes['mongo/string@1']['input'] | null;
       readonly role: 'USER' | 'ADMIN';
       readonly updatedAt: CodecTypes['mongo/date@1']['input'];
@@ -196,7 +202,8 @@ export namespace Models {
   };
   export type unbound_Order = {
     _id: CodecTypes['mongo/objectId@1']['output'];
-    adress: AdressOutput;
+    address: AddressOutput;
+    checkoutSessionId: CodecTypes['mongo/string@1']['output'];
     createdAt: CodecTypes['mongo/date@1']['output'];
     shippingStatus: 'NOT_SHIPPED' | 'SHIPPED' | 'DELIVERED';
     status: 'PENDING' | 'PAID' | 'EXPIRED' | 'CANCELLED' | 'REFUNDED';
@@ -253,13 +260,15 @@ export namespace Models {
     _id: CodecTypes['mongo/objectId@1']['output'];
     auth0_id: CodecTypes['mongo/string@1']['output'];
     city: CodecTypes['mongo/string@1']['output'] | null;
+    country: CodecTypes['mongo/string@1']['output'] | null;
     createdAt: CodecTypes['mongo/date@1']['output'];
-    district: CodecTypes['mongo/string@1']['output'] | null;
     email: CodecTypes['mongo/string@1']['output'];
     firstName: CodecTypes['mongo/string@1']['output'] | null;
     lastName: CodecTypes['mongo/string@1']['output'] | null;
+    line1: CodecTypes['mongo/string@1']['output'] | null;
     password: CodecTypes['mongo/string@1']['output'];
     phone: CodecTypes['mongo/string@1']['output'] | null;
+    postalCode: CodecTypes['mongo/string@1']['output'] | null;
     profilePictureUrl: CodecTypes['mongo/string@1']['output'] | null;
     role: 'USER' | 'ADMIN';
     updatedAt: CodecTypes['mongo/date@1']['output'];
@@ -364,6 +373,15 @@ type ContractBase = Omit<
               };
             };
             readonly orders: {
+              readonly indexes: readonly [
+                {
+                  readonly keys: readonly [
+                    { readonly direction: 1; readonly field: 'checkoutSessionId' },
+                  ];
+                  readonly kind: 'mongo-index';
+                  readonly unique: true;
+                },
+              ];
               readonly kind: 'mongo-collection';
               readonly validator: {
                 readonly jsonSchema: {
@@ -371,7 +389,7 @@ type ContractBase = Omit<
                   readonly bsonType: 'object';
                   readonly properties: {
                     readonly _id: { readonly bsonType: 'objectId' };
-                    readonly adress: {
+                    readonly address: {
                       readonly additionalProperties: false;
                       readonly bsonType: 'object';
                       readonly properties: {
@@ -382,6 +400,7 @@ type ContractBase = Omit<
                       };
                       readonly required: readonly ['city', 'country', 'line1', 'postalCode'];
                     };
+                    readonly checkoutSessionId: { readonly bsonType: 'string' };
                     readonly createdAt: { readonly bsonType: 'date' };
                     readonly shippingStatus: {
                       readonly bsonType: 'string';
@@ -402,7 +421,8 @@ type ContractBase = Omit<
                   };
                   readonly required: readonly [
                     '_id',
-                    'adress',
+                    'address',
+                    'checkoutSessionId',
                     'createdAt',
                     'shippingStatus',
                     'status',
@@ -515,13 +535,15 @@ type ContractBase = Omit<
                     readonly _id: { readonly bsonType: 'objectId' };
                     readonly auth0_id: { readonly bsonType: 'string' };
                     readonly city: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly country: { readonly bsonType: readonly ['null', 'string'] };
                     readonly createdAt: { readonly bsonType: 'date' };
-                    readonly district: { readonly bsonType: readonly ['null', 'string'] };
                     readonly email: { readonly bsonType: 'string' };
                     readonly firstName: { readonly bsonType: readonly ['null', 'string'] };
                     readonly lastName: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly line1: { readonly bsonType: readonly ['null', 'string'] };
                     readonly password: { readonly bsonType: 'string' };
                     readonly phone: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly postalCode: { readonly bsonType: readonly ['null', 'string'] };
                     readonly profilePictureUrl: { readonly bsonType: readonly ['null', 'string'] };
                     readonly role: {
                       readonly bsonType: 'string';
@@ -635,9 +657,13 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
               };
-              readonly adress: {
+              readonly address: {
                 readonly nullable: false;
-                readonly type: { readonly kind: 'valueObject'; readonly name: 'Adress' };
+                readonly type: { readonly kind: 'valueObject'; readonly name: 'Address' };
+              };
+              readonly checkoutSessionId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
               };
               readonly createdAt: {
                 readonly nullable: false;
@@ -870,13 +896,13 @@ type ContractBase = Omit<
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
               };
+              readonly country: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
               readonly createdAt: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
-              };
-              readonly district: {
-                readonly nullable: true;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
               };
               readonly email: {
                 readonly nullable: false;
@@ -890,11 +916,19 @@ type ContractBase = Omit<
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
               };
+              readonly line1: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
               readonly password: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
               };
               readonly phone: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly postalCode: {
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
               };
@@ -950,7 +984,7 @@ type ContractBase = Omit<
           };
         };
         readonly valueObjects: {
-          readonly Adress: {
+          readonly Address: {
             readonly fields: {
               readonly city: {
                 readonly nullable: false;
@@ -1091,7 +1125,7 @@ type ContractBase = Omit<
   readonly extensions: {};
   readonly meta: {};
   readonly valueObjects: {
-    readonly Adress: {
+    readonly Address: {
       readonly fields: {
         readonly city: {
           readonly nullable: false;

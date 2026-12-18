@@ -75,22 +75,22 @@ export function ProfileForm({ user }: ProfileFormProps) {
 
         <div>
           <Label
-            htmlFor="district"
+            htmlFor="postalCode"
             className="block text-xs font-semibold text-foreground mb-1"
           >
-            İlçe
+            Posta Kodu
           </Label>
           <Input
-            id="district"
-            name="district"
+            id="postalCode"
+            name="postalCode"
             type="text"
-            defaultValue={user?.district || ""}
+            defaultValue={user?.postalCode || ""}
             className="w-full px-3 py-2 text-sm bg-background text-foreground border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-ring transition-all placeholder:text-muted-foreground"
-            placeholder="Kadıköy"
+            placeholder="34710"
           />
-          {state.errors?.district?.[0] && (
+          {state.errors?.postalCode?.[0] && (
             <MutedText className="text-destructive text-xs mt-1">
-              {state.errors.district[0]}
+              {state.errors.postalCode[0]}
             </MutedText>
           )}
         </div>
@@ -98,22 +98,44 @@ export function ProfileForm({ user }: ProfileFormProps) {
 
       <div>
         <Label
-          htmlFor="address"
+          htmlFor="country"
+          className="block text-xs font-semibold text-foreground mb-1"
+        >
+          Ülke
+        </Label>
+        <Input
+          id="country"
+          name="country"
+          type="text"
+          defaultValue={user?.country || "TR"}
+          className="w-full px-3 py-2 text-sm bg-background text-foreground border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-ring transition-all placeholder:text-muted-foreground"
+          placeholder="TR"
+        />
+        {state.errors?.country?.[0] && (
+          <MutedText className="text-destructive text-xs mt-1">
+            {state.errors.country[0]}
+          </MutedText>
+        )}
+      </div>
+
+      <div>
+        <Label
+          htmlFor="line1"
           className="block text-xs font-semibold text-foreground mb-1"
         >
           Adres
         </Label>
         <Textarea
-          id="address"
-          name="address"
+          id="line1"
+          name="line1"
           rows={3}
-          defaultValue={user?.address || ""}
+          defaultValue={user?.line1 || ""}
           className="w-full px-3 py-2 text-sm bg-background text-foreground border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-ring transition-all placeholder:text-muted-foreground"
           placeholder="Açık adresiniz..."
         />
-        {state.errors?.address?.[0] && (
+        {state.errors?.line1?.[0] && (
           <MutedText className="text-destructive text-xs mt-1">
-            {state.errors.address[0]}
+            {state.errors.line1[0]}
           </MutedText>
         )}
       </div>

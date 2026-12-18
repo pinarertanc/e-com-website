@@ -3,8 +3,8 @@ import { headers } from "next/headers";
 import { stripe } from "@/lib/stripe";
 import { getSessionUser } from "@/lib/auth0";
 import { getCartItemsByUserId } from "@/lib/cart";
-import { findMongoUserIdByAuth0Id } from "@/lib/users";
 import { z } from "zod";
+import { db } from "@/prisma/db";
 
 const checkoutSchema = z.object({
   cartItemIds: z.array(z.string().min(1)).min(1),
@@ -20,13 +20,14 @@ export async function POST(request: Request) {
       );
     }
 
-    const mongoUserId = await findMongoUserIdByAuth0Id(user.sub);
-    if (!mongoUserId) {
+    const dbUser = await db.orm.users.where({ auth0_id: user.sub }).first();
+    if (!dbUser) {
       return NextResponse.json(
         { error: "Kullanıcı veritabanı kaydı bulunamadı." },
         { status: 404 },
       );
     }
+    const mongoUserId = String(dbUser._id);
 
     const headersList = await headers();
     const origin = headersList.get("origin") || process.env.NEXT_PUBLIC_APP_URL;
@@ -77,6 +78,16 @@ export async function POST(request: Request) {
       }
     }
 
+    if (!dbUser.line1 || !dbUser.city || !dbUser.postalCode || !dbUser.country) {
+      return NextResponse.json(
+        {
+          error:
+            "Lütfen ödeme yapmadan önce profilinizden teslimat adresinizi tamamlayın.",
+        },
+        { status: 400 },
+      );
+    }
+
     const session = await stripe.checkout.sessions.create({
       line_items: itemsToPay.map((item) => ({
         price: item.product.stripePriceId!,
@@ -84,10 +95,16 @@ export async function POST(request: Request) {
       })),
       mode: "payment",
       cancel_url: `${origin}/checkout/`,
-      success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
+      success_url: `${origin}/user/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       metadata: {
         userId: mongoUserId,
         cartItemIds: JSON.stringify(selectedCartItemIds),
+        address: JSON.stringify({
+          line1: dbUser.line1,
+          city: dbUser.city,
+          postalCode: dbUser.postalCode,
+          country: dbUser.country,
+        }),
       },
     });
 
@@ -113,4 +130,4 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ error: message }, { status: statusCode });
   }
-}
+    }
