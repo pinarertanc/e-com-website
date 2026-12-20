@@ -1,4 +1,4 @@
-import { getSessionUser, isAdmin } from "@/lib/auth0";
+import { getSessionUser, isAdmin } from "@/lib/auth0-utils";
 import { redirect } from "next/navigation";
 
 export default async function RootPage() {

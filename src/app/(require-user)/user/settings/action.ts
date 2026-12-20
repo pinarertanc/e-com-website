@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { actionResponse, profileSchema } from "@/lib/validation/form";
-import { requireUser } from "@/lib/auth0";
+import { requireUser } from "@/lib/auth0-utils";
 import { updateUserProfile } from "@/lib/users";
 
 export async function updateProfileAction(

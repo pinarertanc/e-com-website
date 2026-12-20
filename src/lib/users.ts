@@ -1,5 +1,5 @@
 import type { User as Auth0User } from "@auth0/nextjs-auth0/types";
-import { isAdmin } from "./auth0";
+import { isAdmin } from "./auth0-utils";
 import { db } from "@/prisma/db";
 
 function optionalText(value: string | undefined): string | null {

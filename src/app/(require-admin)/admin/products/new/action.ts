@@ -1,6 +1,6 @@
 "use server";
 
-import { requireAdmin } from "@/lib/auth0";
+import { requireAdmin } from "@/lib/auth0-utils";
 import { addProduct } from "@/lib/products";
 import {
   createProductFormSchema,

@@ -17,7 +17,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { BodyText, MutedText, PageTitle } from "@/components/typography";
 import { stripe } from "@/lib/stripe";
-import { requireUser } from "@/lib/auth0";
+import { requireUser } from "@/lib/auth0-utils";
 import { findMongoUserIdByAuth0Id } from "@/lib/users";
 
 export const metadata: Metadata = {
