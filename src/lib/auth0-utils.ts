@@ -97,7 +97,8 @@ export async function requireUserOr401(): Promise<Auth0SessionUser | Response> {
 
 export async function requireAdminOr403(): Promise<Auth0SessionUser | Response> {
   const userOrResponse = await requireUserOr401();
-  if (userOrResponse instanceof Response) return userOrResponse;
+  if (userOrResponse instanceof Response) 
+    return userOrResponse;
   if (!isAdmin(userOrResponse))
     return Response.json({ error: "Forbidden" }, { status: 403 });
   return userOrResponse;
