@@ -67,3 +67,17 @@ export async function findCartItemByUserAndProduct(
 
   return userCartItems.find((item) => item.productId === productId);
 }
+
+export async function removeCartItemsByIds(
+  userId: string,
+  cartItemIds: string[],
+) {
+  if (cartItemIds.length === 0) return;
+
+  
+  for (const itemId of cartItemIds) {
+    await db.orm.cart_items
+      .where({ _id: itemId, userId }) 
+      .delete();
+  }
+}

@@ -2,6 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { actionResponse, profileSchema } from "@/lib/validation/form";
+import { requireUser } from "@/lib/auth0-utils";
+import { updateUserProfile } from "@/lib/users";
 
 export async function updateProfileAction(
   prevState: actionResponse,
@@ -11,8 +13,9 @@ export async function updateProfileAction(
     const rawData = {
       phone: formData.get("phone") as string,
       city: formData.get("city") as string,
-      address: formData.get("address") as string,
-      district: formData.get("district") as string,
+      postalCode: formData.get("postalCode") as string,
+      country: formData.get("country") as string,
+      line1: formData.get("line1") as string,
     };
 
     const validationResult = profileSchema.safeParse(rawData);
@@ -28,9 +31,12 @@ export async function updateProfileAction(
       };
     }
 
-    const { phone, city, district, address } = validationResult.data;
+    const user = await requireUser();
+    if (!user.sub) {
+  throw new Error('Auth0 user ID (sub) is missing.');
+}
 
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    await updateUserProfile(user.sub, validationResult.data);
 
     revalidatePath("/user/settings");
     return {

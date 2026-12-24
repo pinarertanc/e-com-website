@@ -18,13 +18,11 @@ import {
   CONDITION_OPTIONS,
   AGE_GROUP_OPTIONS,
   AgeGroup,
-} from "@/types/product";
-import {
-  createProduct,
-  CreateProductFieldErrors,
   CreateProductFormValues,
+  CreateProductFieldErrors,
   CreateProductState,
-} from "../../app/(require-admin)/admin/products/new/action";
+} from "@/types/product";
+import { createProduct } from "@/app/(require-admin)/admin/products/new/action";
 
 const initialValues: CreateProductFormValues = {
   name: "",
@@ -36,6 +34,8 @@ const initialValues: CreateProductFormValues = {
   isActive: true,
   condition: ProductCondition.NEW,
   ageGroup: AgeGroup.NEWBORN,
+  sellerId: "",
+  productId: "",
 };
 
 function fieldError(

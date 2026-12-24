@@ -1,4 +1,4 @@
-import { getSessionUser } from "@/lib/auth0";
+import { getSessionUser } from "@/lib/auth0-utils";
 import { ProfileForm } from "@/components/user/UserSettingsForm";
 import {
   Card,

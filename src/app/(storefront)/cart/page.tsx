@@ -1,5 +1,5 @@
 import { CartView } from "@/components/storefront/cart-view";
-import { getSessionUser } from "@/lib/auth0";
+import { getSessionUser } from "@/lib/auth0-utils";
 import { getCartItemsByUserId } from "@/lib/cart";
 import { redirect } from "next/navigation";
 import { PageTitle } from "@/components/typography";

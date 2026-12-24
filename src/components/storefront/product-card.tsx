@@ -10,7 +10,6 @@ import {
 } from "@/components/ui/card";
 import { Currency, formatPrice } from "@/types/currency";
 import { formatCategoryLabel, type ProductCategory } from "@/types/product";
-import { CheckoutButton } from "./checkout-button";
 import { AddToCartButton } from "./add-to-cart-button";
 
 type ProductCardProps = {

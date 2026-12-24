@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { put, del } from "@vercel/blob";
 import { updateProduct, getProductById } from "@/lib/products";
 import { syncStripeProduct } from "@/lib/stripe";
-import { requireAdmin } from "@/lib/auth0";
+import { requireAdmin } from "@/lib/auth0-utils";
 import { UpdateProductFormSchema } from "@/lib/validation/product";
 import {
   parseFormValues,
