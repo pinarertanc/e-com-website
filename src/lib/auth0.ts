@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 
 import { upsertUserFromLogin } from '@/lib/users';
 
-function redirectAfterLogin(appBaseUrl: string | undefined, returnTo: string | undefined) {
+export function redirectAfterLogin(appBaseUrl: string | undefined, returnTo: string | undefined) {
   if (!appBaseUrl) {
     return new NextResponse('appBaseUrl could not be resolved for the callback redirect.', {
       status: 500,
