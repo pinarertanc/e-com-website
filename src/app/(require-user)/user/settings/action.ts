@@ -32,6 +32,9 @@ export async function updateProfileAction(
     }
 
     const user = await requireUser();
+    if (!user.sub) {
+  throw new Error('Auth0 user ID (sub) is missing.');
+}
 
     await updateUserProfile(user.sub, validationResult.data);
 

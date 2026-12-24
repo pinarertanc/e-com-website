@@ -58,6 +58,10 @@ export default async function CheckoutSuccessPage({
     );
   }
   const user = await requireUser();
+
+  if (!user.sub) {
+  throw new Error('Auth0 user ID (sub) is missing.');
+}
   const mongoUserId = await findMongoUserIdByAuth0Id(user.sub);
 
   if (!mongoUserId || session.metadata?.userId !== mongoUserId) {
