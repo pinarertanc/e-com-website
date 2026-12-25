@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { auth0 } from './auth0';
 
-export const ROLES_CLAIM = "https://pyp-admin/roles";
+export const ROLES_CLAIM = "https://ecom.com/roles";
 
 export enum AppRole {
   USER = 'user',
