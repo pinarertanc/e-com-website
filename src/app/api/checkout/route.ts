@@ -1,13 +1,14 @@
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
 import { stripe } from "@/lib/stripe";
-import { getSessionUser } from "@/lib/auth0";
+import { getSessionUser } from "@/lib/auth0-utils";
 import { getCartItemsByUserId } from "@/lib/cart";
 import { z } from "zod";
+import { db } from "@/prisma/db";
 
 const checkoutSchema = z.object({
-      cartItemIds: z.array(z.string().min(1)).min(1),
-    });
+  cartItemIds: z.array(z.string().min(1)).min(1),
+});
 
 export async function POST(request: Request) {
   try {
@@ -18,6 +19,15 @@ export async function POST(request: Request) {
         { status: 401 },
       );
     }
+
+    const dbUser = await db.orm.users.where({ auth0_id: user.sub }).first();
+    if (!dbUser) {
+      return NextResponse.json(
+        { error: "Kullanıcı veritabanı kaydı bulunamadı." },
+        { status: 404 },
+      );
+    }
+    const mongoUserId = String(dbUser._id);
 
     const headersList = await headers();
     const origin = headersList.get("origin") || process.env.NEXT_PUBLIC_APP_URL;
@@ -68,19 +78,34 @@ export async function POST(request: Request) {
       }
     }
 
+    if (!dbUser.line1 || !dbUser.city || !dbUser.postalCode || !dbUser.country) {
+      return NextResponse.json(
+        {
+          error:
+            "Lütfen ödeme yapmadan önce profilinizden teslimat adresinizi tamamlayın.",
+        },
+        { status: 400 },
+      );
+    }
+
     const session = await stripe.checkout.sessions.create({
-      mode: "payment",
       line_items: itemsToPay.map((item) => ({
         price: item.product.stripePriceId!,
         quantity: item.quantity,
       })),
-
-      metadata: {
-        userId: user.sub,
-        cartItemIds: JSON.stringify(itemsToPay.map((item) => item.id)),
-      },
-      cancel_url: `${origin}/cart`,
+      mode: "payment",
+      cancel_url: `${origin}/checkout/`,
       success_url: `${origin}/user/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
+      metadata: {
+        userId: mongoUserId,
+        cartItemIds: JSON.stringify(selectedCartItemIds),
+        address: JSON.stringify({
+          line1: dbUser.line1,
+          city: dbUser.city,
+          postalCode: dbUser.postalCode,
+          country: dbUser.country,
+        }),
+      },
     });
 
     if (!session.url) {
@@ -105,4 +130,4 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ error: message }, { status: statusCode });
   }
-}
+    }

@@ -17,7 +17,8 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { BodyText, MutedText, PageTitle } from "@/components/typography";
 import { stripe } from "@/lib/stripe";
-import { requireUser } from "@/lib/auth0";
+import { requireUser } from "@/lib/auth0-utils";
+import { findMongoUserIdByAuth0Id } from "@/lib/users";
 
 export const metadata: Metadata = {
   title: "Order confirmed",
@@ -57,7 +58,13 @@ export default async function CheckoutSuccessPage({
     );
   }
   const user = await requireUser();
-  if (session.metadata?.userId !== user.sub) {
+
+  if (!user.sub) {
+  throw new Error('Auth0 user ID (sub) is missing.');
+}
+  const mongoUserId = await findMongoUserIdByAuth0Id(user.sub);
+
+  if (!mongoUserId || session.metadata?.userId !== mongoUserId) {
     return (
       <CheckoutStatusMessage
         title="We could not find this order"

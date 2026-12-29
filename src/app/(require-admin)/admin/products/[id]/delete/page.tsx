@@ -11,7 +11,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { getProductById } from "@/lib/products";
-import { requireAdmin } from "@/lib/auth0";
+import { requireAdmin } from "@/lib/auth0-utils";
 import { ProductSummaryCard } from "@/components/admin/admin-ProductSummaryCard";
 import { deleteProductAction } from "./action";
 

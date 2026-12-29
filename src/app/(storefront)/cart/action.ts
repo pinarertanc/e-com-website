@@ -1,6 +1,6 @@
 "use server";
 
-import { getSessionUser } from "@/lib/auth0";
+import { getSessionUser } from "@/lib/auth0-utils";
 import { findCartItemByUserAndProduct, upsertCartItem } from "@/lib/cart";
 import { getProductById } from "@/lib/products";
 import { AddToCartResult } from "@/types/cart";

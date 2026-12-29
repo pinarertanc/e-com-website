@@ -13,7 +13,7 @@ import {
   DropdownMenuGroup,
 } from "@/components/ui/dropdown-menu";
 import { Separator } from "@/components/ui/separator";
-import { getAdmin, getSessionUser } from "@/lib/auth0";
+import { getAdmin, getSessionUser } from "@/lib/auth0-utils";
 import { buttonVariants } from "@/components/ui/button";
 
 export async function AdminNavbar() {

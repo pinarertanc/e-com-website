@@ -1,5 +1,5 @@
 "use server";
-import { requireAdmin } from "@/lib/auth0";
+import { requireAdmin } from "@/lib/auth0-utils";
 import { deleteProduct, getProductById } from "@/lib/products";
 import { archiveStripeProduct } from "@/lib/stripe";
 import { del } from "@vercel/blob";

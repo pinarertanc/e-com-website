@@ -7,8 +7,9 @@ export interface User {
   picture?: string;
   phone?: string;
   city?: string;
-  district?: string;
-  address?: string;
+  line1?: string;
+  postalCode?: string;
+  country?: string;
 }
 
 export interface ProfileFormProps {

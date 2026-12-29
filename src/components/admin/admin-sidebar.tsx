@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutGrid, PackagePlus, ShoppingBag, Users } from "lucide-react";
+import { LayoutGrid, PackagePlus, ShoppingBag, Users, FlaskConical } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -11,6 +11,7 @@ const adminLinks = [
   { href: "/admin/products/new", label: "Create product", icon: PackagePlus },
   { href: "/admin/orders", label: "Orders", icon: ShoppingBag },
   { href: "/admin/users", label: "Users", icon: Users },
+  { href: "/admin/test", label: "API test", icon: FlaskConical },
 ] as const;
 
 export function AdminSidebar() {

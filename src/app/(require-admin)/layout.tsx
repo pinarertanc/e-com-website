@@ -1,6 +1,6 @@
 import { AdminNavbar } from "@/components/admin/admin-navbar";
 import { AdminSidebar } from "@/components/admin/admin-sidebar";
-import { requireAdmin } from "@/lib/auth0";
+import { requireAdmin } from "@/lib/auth0-utils";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
