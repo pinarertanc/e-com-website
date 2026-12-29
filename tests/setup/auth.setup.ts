@@ -23,7 +23,7 @@ async function completeAuth0Login(page: Page): Promise<void> {
   const acceptButton = page.getByRole("button", { name: "Accept" });
   if (await acceptButton.isVisible()) {
     await acceptButton.click();
-    await page.waitForURL(/localhost:4005/, { timeout: 30_000 });
+    await page.waitForURL(/localhost:3000/, { timeout: 30_000 });
     return;
   }
 
