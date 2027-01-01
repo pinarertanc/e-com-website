@@ -11,7 +11,7 @@ import {
   ShippingStatusSelect,
 } from "@/components/admin/admin-orders-status-select";
 import { db } from "@/prisma/db";
-import { Currency, formatPrice } from "@/types/currency";
+import { Currency, formatPrice, isCurrency } from "@/types/currency";
 import type { OrderStatus, ShippingStatus } from "@/types/order";
 
 export async function AdminOrdersTable() {
@@ -51,8 +51,10 @@ export async function AdminOrdersTable() {
               (sum, item) => sum + item.priceCents * item.quantity,
               0,
             );
-            const currency = (order.orderItems[0]?.currency ??
-              "TRY") as Currency;
+            const rawCurrency = order.orderItems[0]?.currency ?? "";
+            const currency = isCurrency(rawCurrency)
+              ? rawCurrency
+              : Currency.TRY;
             const customerName = [order.user?.firstName, order.user?.lastName]
               .filter(Boolean)
               .join(" ");

@@ -120,3 +120,7 @@ export async function updateUserProfile(
 
   return updated;
 }
+
+export async function getAllUsers() {
+  return db.orm.users.all();
+}
