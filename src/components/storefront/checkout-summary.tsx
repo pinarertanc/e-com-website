@@ -22,7 +22,7 @@ export function CheckoutSummary({ selectedItems }: CheckoutSummaryProps) {
   const shippingCents = 0;
   const totalCents = subtotalCents + shippingCents;
 
-  const currency = (selectedItems[0]?.product.currency as Currency) || "TRY";
+  const currency = (selectedItems[0]?.product.currency as Currency) || "USD";
 
   const handleCheckout = async () => {
     if (selectedItems.length === 0) return;

@@ -2,13 +2,14 @@
 export enum Currency {
   EUR = "EUR",
   GBP = "GBP",
+  USD = "USD",
   TRY = "TRY",
 }
 
 export const EU_CURRENCY_OPTIONS: { value: Currency; label: string }[] = [
+  { value: Currency.USD, label: "US dollar ($)" },
   { value: Currency.EUR, label: "Euro (€)" },
   { value: Currency.GBP, label: "British pound (£)" },
-  { value: Currency.TRY, label: "Turkish lira (₺)" },
 ];
 
 export function isCurrency(value: string): value is Currency {
@@ -16,7 +17,7 @@ export function isCurrency(value: string): value is Currency {
 }
 
 export function formatPrice(priceCents: number, currency: Currency): string {
-  return new Intl.NumberFormat("en-GB", {
+  return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency,
   }).format(priceCents / 100);

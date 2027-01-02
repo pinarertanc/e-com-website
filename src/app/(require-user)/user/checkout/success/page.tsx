@@ -353,7 +353,7 @@ function formatOrderNumber(sessionId: string): string {
 }
 
 function formatOrderDate(created: number): string {
-  return new Intl.DateTimeFormat("en-GB", {
+  return new Intl.DateTimeFormat("en-US", {
     dateStyle: "medium",
     timeStyle: "short",
   }).format(new Date(created * 1000));
@@ -367,7 +367,7 @@ function formatStripeAmount(
     return "—";
   }
 
-  return new Intl.NumberFormat("en-GB", {
+  return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: currency.toUpperCase(),
   }).format(amount / 100);

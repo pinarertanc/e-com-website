@@ -7,7 +7,7 @@ type ProductSummaryCardProps = {
 };
 
 export function ProductSummaryCard({ product }: ProductSummaryCardProps) {
-  const price = new Intl.NumberFormat("en-GB", {
+  const price = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: product.currency,
   }).format(product.priceCents / 100);

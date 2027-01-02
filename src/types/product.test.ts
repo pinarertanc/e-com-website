@@ -144,7 +144,7 @@ describe("product", () => {
       formData.append("name", "Stroller");
       formData.append("description", "Lightly used");
       formData.append("price", "1500.00");
-      formData.append("currency", "TRY");
+      formData.append("currency", "USD");
       formData.append("category", ProductCategory.STROLLERS_AND_CARRIERS);
       formData.append("stock", "2");
       formData.append("isActive", "on");
@@ -159,7 +159,7 @@ describe("product", () => {
         name: "Stroller",
         description: "Lightly used",
         price: "1500.00",
-        currency: "TRY",
+        currency: "USD",
         category: ProductCategory.STROLLERS_AND_CARRIERS,
         stock: "2",
         isActive: true,
