@@ -15,7 +15,7 @@ export default async function CartPage() {
 
   return (
     <main className="container mx-auto space-y-6 p-6">
-      <PageTitle>Sepetim</PageTitle>
+      <PageTitle>My Cart</PageTitle>
       <CartView initialItems={cartItems} />
     </main>
   );

@@ -33,7 +33,7 @@ export function ProfileForm({ user }: ProfileFormProps) {
           htmlFor="phone"
           className="block text-xs font-semibold text-foreground mb-1"
         >
-          Telefon
+          Phone
         </Label>
         <Input
           id="phone"
@@ -41,7 +41,7 @@ export function ProfileForm({ user }: ProfileFormProps) {
           type="tel"
           defaultValue={user?.phone || ""}
           className="w-full px-3 py-2 text-sm bg-background text-foreground border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-ring transition-all placeholder:text-muted-foreground"
-          placeholder="05XX XXX XX XX"
+          placeholder="+90 5XX XXX XX XX"
         />
         {state.errors?.phone?.[0] && (
           <MutedText className="text-destructive text-xs mt-1">
@@ -56,7 +56,7 @@ export function ProfileForm({ user }: ProfileFormProps) {
             htmlFor="city"
             className="block text-xs font-semibold text-foreground mb-1"
           >
-            İl
+            City
           </Label>
           <Input
             id="city"
@@ -64,7 +64,7 @@ export function ProfileForm({ user }: ProfileFormProps) {
             type="text"
             defaultValue={user?.city || ""}
             className="w-full px-3 py-2 text-sm bg-background text-foreground border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-ring transition-all placeholder:text-muted-foreground"
-            placeholder="İstanbul"
+            placeholder="Istanbul"
           />
           {state.errors?.city?.[0] && (
             <MutedText className="text-destructive text-xs mt-1">
@@ -78,7 +78,7 @@ export function ProfileForm({ user }: ProfileFormProps) {
             htmlFor="postalCode"
             className="block text-xs font-semibold text-foreground mb-1"
           >
-            Posta Kodu
+            Postal Code
           </Label>
           <Input
             id="postalCode"
@@ -101,7 +101,7 @@ export function ProfileForm({ user }: ProfileFormProps) {
           htmlFor="country"
           className="block text-xs font-semibold text-foreground mb-1"
         >
-          Ülke
+          Country
         </Label>
         <Input
           id="country"
@@ -123,7 +123,7 @@ export function ProfileForm({ user }: ProfileFormProps) {
           htmlFor="line1"
           className="block text-xs font-semibold text-foreground mb-1"
         >
-          Adres
+          Address
         </Label>
         <Textarea
           id="line1"
@@ -131,7 +131,7 @@ export function ProfileForm({ user }: ProfileFormProps) {
           rows={3}
           defaultValue={user?.line1 || ""}
           className="w-full px-3 py-2 text-sm bg-background text-foreground border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-ring transition-all placeholder:text-muted-foreground"
-          placeholder="Açık adresiniz..."
+          placeholder="Street address, apartment, suite, etc."
         />
         {state.errors?.line1?.[0] && (
           <MutedText className="text-destructive text-xs mt-1">
@@ -157,7 +157,7 @@ export function ProfileForm({ user }: ProfileFormProps) {
         disabled={isPending}
         className="w-full font-medium text-sm py-2.5 rounded-lg transition-colors"
       >
-        {isPending ? "Kaydediliyor..." : "Kaydet"}
+        {isPending ? "Saving..." : "Save"}
       </Button>
     </form>
   );

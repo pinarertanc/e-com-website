@@ -4,7 +4,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Search, X } from "lucide-react";
-import { MutedText } from "@/components/typography";
+import { BodyText, MutedText } from "@/components/typography";
 
 export interface Category {
   id: string;
@@ -13,12 +13,12 @@ export interface Category {
 }
 
 const CATEGORIES: Category[] = [
-  { id: "1", name: "Bebek Arabası & Puset", slug: "bebek-arabasi" },
-  { id: "2", name: "Giyim & Tulum", slug: "giyim-tulum" },
-  { id: "3", name: "Ayakkabı & Patik", slug: "ayakkabi-patik" },
-  { id: "4", name: "Beşik & Oda Tekstili", slug: "besik-oda-tekstili" },
-  { id: "5", name: "Oyuncak & Eğitici Setler", slug: "oyuncak" },
-  { id: "6", name: "Beslenme & Bakım", slug: "beslenme-bakim" },
+  { id: "1", name: "Strollers & Car Seats", slug: "strollers-and-carriers" },
+  { id: "2", name: "Clothing & Rompers", slug: "clothing-and-shoes" },
+  { id: "3", name: "Shoes & Booties", slug: "shoes-and-booties" },
+  { id: "4", name: "Nursery & Bedding", slug: "nursery-and-furniture" },
+  { id: "5", name: "Toys & Educational Sets", slug: "toys-and-books" },
+  { id: "6", name: "Feeding & Care", slug: "feeding-and-care" },
 ];
 
 export function SearchBar() {
@@ -64,9 +64,7 @@ export function SearchBar() {
   };
 
   const filteredCategories = CATEGORIES.filter((category) =>
-    category.name
-      .toLocaleLowerCase("tr-TR")
-      .includes(query.trim().toLocaleLowerCase("tr-TR")),
+    category.name.toLowerCase().includes(query.trim().toLowerCase()),
   );
 
   return (
@@ -79,7 +77,7 @@ export function SearchBar() {
         <input
           ref={inputRef}
           type="text"
-          placeholder="Hurçta ne arıyorsun? (örn: Puset, Tulum...)"
+          placeholder="What are you looking for? (e.g., Stroller, Romper...)"
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -108,16 +106,16 @@ export function SearchBar() {
             <div className="max-h-[260px] overflow-y-auto flex flex-col gap-1">
               <MutedText className="text-[10px] font-bold uppercase tracking-wider px-3 py-1 block">
                 {query.trim() === ""
-                  ? "Popüler Kategoriler"
-                  : "Eşleşen Kategoriler"}
+                  ? "Popular Categories"
+                  : "Matching Categories"}
               </MutedText>
 
               {filteredCategories.length === 0 ? (
                 <div className="py-4 text-center">
                   <MutedText className="text-xs">
-                    Aradığın kategori bulunamadı. Genel arama yapmak için{" "}
-                    <span className="font-semibold text-primary">Enter</span>'a
-                    basabilirsin.
+                    No matching category found. Press{" "}
+                    <span className="font-semibold text-primary">Enter</span> to
+                    search all products.
                   </MutedText>
                 </div>
               ) : (
@@ -126,9 +124,11 @@ export function SearchBar() {
                     key={category.id}
                     onClick={() => handleSelectCategory(category.slug)}
                     type="button"
-                    className="w-full text-left rounded-xl py-2 px-3 text-xs font-medium hover:bg-accent hover:text-accent-foreground transition-colors cursor-pointer"
+                    className="w-full text-left rounded-xl py-2 px-3 hover:bg-accent hover:text-accent-foreground transition-colors cursor-pointer"
                   >
-                    {category.name}
+                    <BodyText className="text-xs text-inherit">
+                      {category.name}
+                    </BodyText>
                   </button>
                 ))
               )}
@@ -142,9 +142,9 @@ export function SearchBar() {
           onClick={handleCancel}
           type="button"
           variant="ghost"
-          className="shrink-0 rounded-full px-3 h-9 text-xs py-2 text-sm rounded-full bg-secondary/60 dark:bg-secondary/80 border border-border dark:border-primary/25 text-foreground placeholder:text-muted-foreground/70 transition-all focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)] focus:shadow-md focus:shadow-primary/20"
+          className="shrink-0 h-9 px-3 text-xs rounded-full bg-secondary/60 dark:bg-secondary/80 border border-border dark:border-primary/25 text-foreground transition-all focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)] focus:shadow-md focus:shadow-primary/20"
         >
-          Vazgeç
+          Cancel
         </Button>
       )}
     </div>

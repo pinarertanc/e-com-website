@@ -1,4 +1,3 @@
-
 import {
   OrderStatus,
   ShippingStatus,
@@ -58,12 +57,12 @@ describe("order types & helpers", () => {
   });
 
   describe("formatOrderStatusLabel", () => {
-    it("returns the Turkish label for known order statuses", () => {
-      expect(formatOrderStatusLabel(OrderStatus.PENDING)).toBe("Beklemede");
-      expect(formatOrderStatusLabel(OrderStatus.PAID)).toBe("Ödendi");
-      expect(formatOrderStatusLabel(OrderStatus.EXPIRED)).toBe("Süresi Doldu");
-      expect(formatOrderStatusLabel(OrderStatus.CANCELLED)).toBe("İptal Edildi");
-      expect(formatOrderStatusLabel(OrderStatus.REFUNDED)).toBe("İade Edildi");
+    it("returns the English label for known order statuses", () => {
+      expect(formatOrderStatusLabel(OrderStatus.PENDING)).toBe("Pending");
+      expect(formatOrderStatusLabel(OrderStatus.PAID)).toBe("Paid");
+      expect(formatOrderStatusLabel(OrderStatus.EXPIRED)).toBe("Expired");
+      expect(formatOrderStatusLabel(OrderStatus.CANCELLED)).toBe("Cancelled");
+      expect(formatOrderStatusLabel(OrderStatus.REFUNDED)).toBe("Refunded");
     });
 
     it("falls back to the raw value if status is unknown", () => {
@@ -74,13 +73,13 @@ describe("order types & helpers", () => {
   });
 
   describe("formatShippingStatusLabel", () => {
-    it("returns the Turkish label for known shipping statuses", () => {
+    it("returns the English label for known shipping statuses", () => {
       expect(formatShippingStatusLabel(ShippingStatus.NOT_SHIPPED)).toBe(
-        "Kargolanmadı",
+        "Not Shipped",
       );
-      expect(formatShippingStatusLabel(ShippingStatus.SHIPPED)).toBe("Kargoda");
+      expect(formatShippingStatusLabel(ShippingStatus.SHIPPED)).toBe("Shipped");
       expect(formatShippingStatusLabel(ShippingStatus.DELIVERED)).toBe(
-        "Teslim Edildi",
+        "Delivered",
       );
     });
 

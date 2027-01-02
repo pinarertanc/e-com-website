@@ -33,24 +33,26 @@ export function AddToCartButton({ productId, disabled }: AddToCartButtonProps) {
   };
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-1">
       <Button onClick={handleAddToCart} disabled={disabled || isPending}>
         {isPending ? (
-          "Ekleniyor..."
+          "Adding..."
         ) : added ? (
           <>
             <Check className="mr-2 size-4" />
-            Sepete Eklendi
+            Added to Cart
           </>
         ) : (
           <>
             <ShoppingCart className="mr-2 size-4" />
-            Sepete Ekle
+            Add to Cart
           </>
         )}
       </Button>
 
-      {errorMessage && <MutedText>{errorMessage}</MutedText>}
+      {errorMessage && (
+        <MutedText className="text-xs text-destructive">{errorMessage}</MutedText>
+      )}
     </div>
   );
 }

@@ -21,7 +21,7 @@ export default async function UserSettingsPage() {
         .join("")
         .toUpperCase()
         .slice(0, 2)
-    : "H";
+    : "U";
 
   return (
     <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6 space-y-6 bg-background text-foreground min-h-screen">
@@ -30,17 +30,17 @@ export default async function UserSettingsPage() {
           <Avatar className="w-16 h-16 border-2 border-primary/20 shadow-md">
             <AvatarImage
               src={user?.picture || ""}
-              alt={user?.name || "Profil"}
+              alt={user?.name || "Profile"}
             />
             <AvatarFallback className="bg-primary text-primary-foreground font-bold text-lg">
               {userInitials}
             </AvatarFallback>
           </Avatar>
           <div>
-            <PageTitle>Hesap Ayarları</PageTitle>
+            <PageTitle>Account Settings</PageTitle>
             <MutedText>
-              Profil bilgilerinizi, teslimat adresinizi ve bildirim
-              tercihlerinizi yönetin.
+              Manage your profile information, shipping address, and
+              notification preferences.
             </MutedText>
           </div>
         </div>
@@ -51,25 +51,25 @@ export default async function UserSettingsPage() {
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
               <Shield className="w-4 h-4 text-primary" />
-              Kimlik Bilgileri
+              Identity Information
             </CardTitle>
             <CardDescription>
-              Bu bilgiler Auth0 hesabınızdan çekilmektedir.
+              This information is synced from your Auth0 account.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
               <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block mb-1">
-                Ad Soyad
+                Full Name
               </label>
-              <BodyText>{user?.name || "Belirtilmedi"}</BodyText>
+              <BodyText>{user?.name || "Not specified"}</BodyText>
             </div>
             <div>
               <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block mb-1">
-                E-Posta Adresi
+                Email Address
               </label>
               <BodyText className="truncate">
-                {user?.email || "Belirtilmedi"}
+                {user?.email || "Not specified"}
               </BodyText>
             </div>
           </CardContent>
@@ -79,11 +79,11 @@ export default async function UserSettingsPage() {
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
               <MapPin className="w-4 h-4 text-primary" />
-              Teslimat & İletişim Bilgileri
+              Shipping & Contact Details
             </CardTitle>
             <CardDescription>
-              Hurç alışverişleriniz ve ilan teslimatlarınız için kullanılacak
-              adres detayları.
+              Address details to be used for your purchases and listing
+              deliveries.
             </CardDescription>
           </CardHeader>
           <CardContent>

@@ -1,20 +1,19 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/storefront/brandlogo";
-
+import { BodyText, MutedText } from "@/components/typography";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-  DropdownMenuGroup,
 } from "@/components/ui/dropdown-menu";
 import { Separator } from "@/components/ui/separator";
 import { getAdmin, getSessionUser } from "@/lib/auth0-utils";
-import { buttonVariants } from "@/components/ui/button";
 
 export async function AdminNavbar() {
   const user = await getSessionUser();
@@ -30,7 +29,7 @@ export async function AdminNavbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80">
-      <div className="mx-auto flex flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           href="/admin/products"
           className="text-sm font-semibold tracking-tight text-foreground"
@@ -73,11 +72,11 @@ export async function AdminNavbar() {
                 <DropdownMenuContent align="end" className="w-48">
                   <DropdownMenuGroup>
                     <DropdownMenuLabel className="font-normal">
-                      <p className="text-sm font-medium">{displayName}</p>
+                      <BodyText className="truncate">{displayName}</BodyText>
                       {user.email ? (
-                        <p className="text-xs text-muted-foreground">
+                        <MutedText className="truncate text-xs">
                           {user.email}
-                        </p>
+                        </MutedText>
                       ) : null}
                     </DropdownMenuLabel>
                   </DropdownMenuGroup>

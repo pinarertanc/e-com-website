@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { BodyText, MutedText } from "@/components/typography";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -26,10 +27,10 @@ export async function AdminProductsTable() {
   if (products.length === 0) {
     return (
       <div className="flex min-h-48 flex-col items-center justify-center rounded-xl border border-dashed border-border bg-muted/30 px-6 py-12 text-center">
-        <p className="text-sm font-medium text-foreground">No products yet</p>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <BodyText>No products yet</BodyText>
+        <MutedText className="mt-1 text-sm">
           Create your first product to see it listed here.
-        </p>
+        </MutedText>
         <Button asChild className="mt-4">
           <Link href="/admin/products/new">Create product</Link>
         </Button>

@@ -24,7 +24,7 @@ export async function deleteProductAction(
     try {
       await del([...product.imageUrls]);
     } catch (error) {
-      console.error("Blob silme hatası", error);
+      console.error("Blob deletion error:", error);
       return {
         error:
           "Images could not be deleted. The product is still saved. Try again.",
@@ -36,7 +36,7 @@ export async function deleteProductAction(
     try {
       await archiveStripeProduct(product.stripeProductId);
     } catch (error) {
-      console.error("Stripe arşivleme hatası:", error);
+      console.error("Stripe archiving error:", error);
 
       return {
         error:

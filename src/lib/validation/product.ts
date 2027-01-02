@@ -25,7 +25,6 @@ export const createProductFormSchema = z.object({
     .regex(PRICE_PATTERN, "Enter a valid price (e.g. 19.99)"),
   currency: currencySchema,
   category: productCategorySchema,
-  // I actually decided not to convert the stock to a number here as we want to output data back if form validation fails, then we will need it in the string format for the form to work correctly.
   stock: z
     .string()
     .trim()
@@ -39,8 +38,7 @@ export const createProductFormSchema = z.object({
 
 export type CreateProductFormInput = z.infer<typeof createProductFormSchema>;
 
-// createProductFormSchema keeps price/stock as strings so we can re-show the user's input on errors.
-// createProductDataSchema runs the same validation, then converts to DB types (priceCents, numeric stock).
+
 export const createProductDataSchema = createProductFormSchema.transform(
   (values) => ({
     name: values.name,
@@ -77,9 +75,6 @@ export const updateProductDataSchema = UpdateProductFormSchema.transform(
 
 export type UpdateProductData = z.infer<typeof updateProductDataSchema>;
 
-// Image uploads come from <input type="file"> as File objects in FormData — not strings.
-// productImageFileSchema checks one file; createProductImagesSchema wraps it in an array
-// and requires at least one image before we upload to Vercel Blob in the server action.
 export const productImageFileSchema = z
   .instanceof(File)
   .refine((file) => file.size > 0, "Image file is empty")

@@ -38,26 +38,26 @@ export const PRODUCT_CATEGORY_OPTIONS: {
 }[] = [
   {
     value: ProductCategory.STROLLERS_AND_CARRIERS,
-    label: "Bebek Arabası & Oto Koltuğu",
+    label: "Strollers & Car Seats",
   },
   {
     value: ProductCategory.CLOTHING_AND_SHOES,
-    label: "Giyim, Ayakkabı & Tulum",
+    label: "Clothing, Shoes & Rompers",
   },
   {
     value: ProductCategory.NURSERY_AND_FURNITURE,
-    label: "Bebek Odası & Beşik",
+    label: "Nursery & Cribs",
   },
-  { value: ProductCategory.FEEDING_AND_CARE, label: "Beslenme & Bakım" },
-  { value: ProductCategory.TOYS_AND_BOOKS, label: "Oyuncak & Eğitici Setler" },
-  { value: ProductCategory.MATERNITY_AND_MOM, label: "Anne & Hamilelik" },
-  { value: ProductCategory.OTHER, label: "Diğer" },
+  { value: ProductCategory.FEEDING_AND_CARE, label: "Feeding & Care" },
+  { value: ProductCategory.TOYS_AND_BOOKS, label: "Toys & Educational Sets" },
+  { value: ProductCategory.MATERNITY_AND_MOM, label: "Maternity & Mom" },
+  { value: ProductCategory.OTHER, label: "Other" },
 ];
 
 export const CATEGORY_FILTER_OPTIONS: {
   value: ProductCategory | "all";
   label: string;
-}[] = [{ value: "all", label: "Tüm Kategoriler" }, ...PRODUCT_CATEGORY_OPTIONS];
+}[] = [{ value: "all", label: "All Categories" }, ...PRODUCT_CATEGORY_OPTIONS];
 
 export const CONDITION_OPTIONS: {
   value: ProductCondition;
@@ -66,35 +66,48 @@ export const CONDITION_OPTIONS: {
 }[] = [
   {
     value: ProductCondition.NEW,
-    label: "Sıfır / Etiketli",
-    description: "Hiç kullanılmadı, etiketli veya ambalajında",
+    label: "New / With Tags",
+    description: "Never used, with tags or in original packaging",
   },
   {
     value: ProductCondition.LIKE_NEW,
-    label: "Yeni Gibi",
-    description: "Çok az kullanılmış, lekesiz ve kusursuz",
+    label: "Like New",
+    description: "Barely used, spotless, and in perfect condition",
   },
   {
     value: ProductCondition.USED,
-    label: "Kullanılmış",
-    description: "Kullanım izleri var ama temiz ve tam işlevsel",
+    label: "Used",
+    description: "Shows signs of use, clean and fully functional",
   },
 ];
 
-export const AGE_GROUP_OPTIONS: { value: AgeGroup; label: string }[] = [
-  { value: AgeGroup.NEWBORN, label: "Yenidoğan (0-3 Ay)" },
-  { value: AgeGroup.BABY_3_12M, label: "Bebek (3-12 Ay)" },
-  { value: AgeGroup.TODDLER_1_3Y, label: "Oyun Çağı (1-3 Yaş)" },
-  { value: AgeGroup.KIDS_3_6Y, label: "Okul Öncesi (3-6 Yaş)" },
-  { value: AgeGroup.KIDS_6_12Y, label: "Çocuk (6-12 Yaş)" },
-  { value: AgeGroup.MATERNITY, label: "Hamile / Anne" },
+export const CONDITION_FILTER_OPTIONS: {
+  value: ProductCondition | "all";
+  label: string;
+}[] = [
+  { value: "all", label: "All Conditions" },
+  ...CONDITION_OPTIONS.map(({ value, label }) => ({ value, label })),
 ];
 
+export const AGE_GROUP_OPTIONS: { value: AgeGroup; label: string }[] = [
+  { value: AgeGroup.NEWBORN, label: "Newborn (0–3 Months)" },
+  { value: AgeGroup.BABY_3_12M, label: "Baby (3–12 Months)" },
+  { value: AgeGroup.TODDLER_1_3Y, label: "Toddler (1–3 Years)" },
+  { value: AgeGroup.KIDS_3_6Y, label: "Preschool (3–6 Years)" },
+  { value: AgeGroup.KIDS_6_12Y, label: "Kids (6–12 Years)" },
+  { value: AgeGroup.MATERNITY, label: "Maternity / Mom" },
+];
+
+export const AGE_GROUP_FILTER_OPTIONS: {
+  value: AgeGroup | "all";
+  label: string;
+}[] = [{ value: "all", label: "All Age Groups" }, ...AGE_GROUP_OPTIONS];
+
 export const PRODUCT_SORT_OPTIONS: { value: ProductSort; label: string }[] = [
-  { value: ProductSort.NAME_ASC, label: "İsim (A–Z)" },
-  { value: ProductSort.NAME_DESC, label: "İsim (Z–A)" },
-  { value: ProductSort.PRICE_ASC, label: "Fiyat (Önce en ucuz)" },
-  { value: ProductSort.PRICE_DESC, label: "Fiyat (Önce en pahalı)" },
+  { value: ProductSort.NAME_ASC, label: "Name (A–Z)" },
+  { value: ProductSort.NAME_DESC, label: "Name (Z–A)" },
+  { value: ProductSort.PRICE_ASC, label: "Price (Low to High)" },
+  { value: ProductSort.PRICE_DESC, label: "Price (High to Low)" },
 ];
 
 export function isCategory(value: string): value is ProductCategory {

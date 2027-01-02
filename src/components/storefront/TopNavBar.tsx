@@ -42,7 +42,7 @@ export async function TopNavBar() {
         .join("")
         .toUpperCase()
         .slice(0, 2)
-    : "H";
+    : "U";
 
   const cartItemCount = 0;
 
@@ -62,7 +62,7 @@ export async function TopNavBar() {
           <Link
             href="/cart"
             className="relative p-2.5 rounded-full hover:bg-secondary text-foreground/80 hover:text-foreground transition-all cursor-pointer group"
-            title="Sepetim"
+            title="My Cart"
           >
             <ShoppingCart className="w-5 h-5 group-hover:scale-110 transition-transform" />
             {cartItemCount > 0 && (
@@ -78,7 +78,7 @@ export async function TopNavBar() {
                 <Avatar className="w-10 h-10 border border-border">
                   <AvatarImage
                     src={user?.picture || ""}
-                    alt={user?.name || "Kullanıcı Profil"}
+                    alt={user?.name || "User Profile"}
                   />
                   <AvatarFallback className="bg-secondary text-secondary-foreground font-bold text-xs">
                     {userInitials}
@@ -112,7 +112,7 @@ export async function TopNavBar() {
                       className="flex items-center gap-2 w-full px-2 py-1.5 text-primary font-medium"
                     >
                       <PlusCircle className="w-4 h-4 text-primary" />
-                      Hurça İlan Ekle
+                      Sell an Item
                     </Link>
                   </DropdownMenuItem>
 
@@ -122,7 +122,7 @@ export async function TopNavBar() {
                       className="flex items-center gap-2 w-full px-2 py-1.5"
                     >
                       <ShoppingBag className="w-4 h-4 text-muted-foreground" />
-                      Siparişlerim
+                      My Orders
                     </Link>
                   </DropdownMenuItem>
 
@@ -132,7 +132,7 @@ export async function TopNavBar() {
                       className="flex items-center gap-2 w-full px-2 py-1.5"
                     >
                       <Tag className="w-4 h-4 text-muted-foreground" />
-                      İlanlarım
+                      My Listings
                     </Link>
                   </DropdownMenuItem>
 
@@ -142,7 +142,7 @@ export async function TopNavBar() {
                       className="flex items-center gap-2 w-full px-2 py-1.5"
                     >
                       <Settings className="w-4 h-4 text-muted-foreground" />
-                      Hesap Ayarları
+                      Account Settings
                     </Link>
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
@@ -156,7 +156,7 @@ export async function TopNavBar() {
                       className="flex items-center gap-2 w-full px-2 py-1.5"
                     >
                       <LogOut className="w-4 h-4" />
-                      Çıkış Yap
+                      Log Out
                     </a>
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
@@ -171,7 +171,7 @@ export async function TopNavBar() {
                       navigationMenuTriggerStyle(),
                       "rounded-full font-bold bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm transition-all hover:scale-105 active:scale-95 px-5",
                     )}
-                    render={<a href="/auth/login">Giriş Yap</a>}
+                    render={<a href="/auth/login">Log In</a>}
                   />
                 </NavigationMenuItem>
               </NavigationMenuList>

@@ -1,3 +1,4 @@
+import { BodyText, MutedText } from "@/components/typography";
 import { Badge } from "@/components/ui/badge";
 import {
   Table,
@@ -7,7 +8,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { getAllUsers } from "@/lib/users"; 
+import { getAllUsers } from "@/lib/users";
 
 export async function AdminUsersTable() {
   const users = await getAllUsers();
@@ -15,10 +16,10 @@ export async function AdminUsersTable() {
   if (users.length === 0) {
     return (
       <div className="flex min-h-48 flex-col items-center justify-center rounded-xl border border-dashed border-border bg-muted/30 px-6 py-12 text-center">
-        <p className="text-sm font-medium text-foreground">No users yet</p>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <BodyText>No users yet</BodyText>
+        <MutedText className="mt-1 text-sm">
           Registered customers and admin accounts will appear here.
-        </p>
+        </MutedText>
       </div>
     );
   }
@@ -58,7 +59,7 @@ export async function AdminUsersTable() {
                   {location || "—"}
                 </TableCell>
                 <TableCell className="text-xs text-muted-foreground">
-                  {new Date(user.createdAt).toLocaleDateString("tr-TR")}
+                  {new Date(user.createdAt).toLocaleDateString("en-GB")}
                 </TableCell>
                 <TableCell className="text-right">
                   <Badge

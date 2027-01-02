@@ -15,14 +15,14 @@ export async function addToCartAction(
     if (!user || !user.sub) {
       return {
         success: false,
-        error: "Sepete ürün eklemek için giriş yapmalısınız.",
+        error: "You must be logged in to add items to your cart.",
       };
     }
 
     if (!Number.isInteger(quantity) || quantity < 1) {
       return {
         success: false,
-        error: "Geçersiz ürün adedi.",
+        error: "Invalid product quantity.",
       };
     }
 
@@ -30,14 +30,14 @@ export async function addToCartAction(
     if (!product || !product.isActive) {
       return {
         success: false,
-        error: "Bu ürün artık satışta değil.",
+        error: "This product is no longer available.",
       };
     }
 
     if (product.stock < quantity) {
       return {
         success: false,
-        error: "Yeterli stok bulunmamaktadır.",
+        error: "Insufficient stock available.",
       };
     }
 
@@ -53,7 +53,7 @@ export async function addToCartAction(
     if (finalQuantity > product.stock) {
       return {
         success: false,
-        error: `Stok sınırını aştınız. Sepetinizde zaten ${existingItem?.quantity} adet var.`,
+        error: `Stock limit exceeded. You already have ${existingItem?.quantity} in your cart.`,
       };
     }
 
@@ -68,13 +68,13 @@ export async function addToCartAction(
 
     return {
       success: true,
-      message: "Ürün sepete eklendi.",
+      message: "Item added to cart.",
     };
   } catch (error) {
     console.error("AddToCartAction error:", error);
     return {
       success: false,
-      error: "Ürün sepete eklenirken bir hata oluştu.",
+      error: "An error occurred while adding the item to your cart.",
     };
   }
 }

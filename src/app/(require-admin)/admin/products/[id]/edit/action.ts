@@ -45,12 +45,12 @@ export async function updateProductAction(
 
   const productId = values.productId;
   if (!productId) {
-    return { success: false, error: "Geçersiz ürün kimliği." };
+    return { success: false, error: "Invalid product ID." };
   }
 
   const existingProduct = await getProductById(productId);
   if (!existingProduct) {
-    return { success: false, error: "Güncellenmek istenen ürün bulunamadı." };
+    return { success: false, error: "The product to update was not found." };
   }
 
   const existingImages = parseUrlList(formData.get("imageUrls"));
@@ -117,7 +117,7 @@ export async function updateProductAction(
     console.error("updateProductAction error:", err);
     return {
       success: false,
-      error: "Güncelleme sırasında bir hata oluştu.",
+      error: "An error occurred while updating the product.",
     };
   }
 
@@ -128,6 +128,6 @@ export async function updateProductAction(
 
   return {
     success: false,
-    error: "Güncelleme başarısız oldu.",
+    error: "Failed to update the product.",
   };
 }

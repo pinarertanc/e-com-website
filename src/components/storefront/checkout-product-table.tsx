@@ -39,13 +39,13 @@ export function CheckoutProductsTable({
                 className="size-4 cursor-pointer"
                 checked={isAllSelected}
                 onChange={onToggleAll}
-                aria-label="Tümünü seç"
+                aria-label="Select all"
               />
             </TableHead>
-            <TableHead className="w-16">Görsel</TableHead>
-            <TableHead>Ürün</TableHead>
-            <TableHead className="text-center">Adet</TableHead>
-            <TableHead className="text-right">Toplam Fiyat</TableHead>
+            <TableHead className="w-16">Image</TableHead>
+            <TableHead>Product</TableHead>
+            <TableHead className="text-center">Quantity</TableHead>
+            <TableHead className="text-right">Total Price</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -64,6 +64,7 @@ export function CheckoutProductsTable({
                     className="size-4 cursor-pointer"
                     checked={isChecked}
                     onChange={() => onToggleSelect(id)}
+                    aria-label={`Select ${product.name}`}
                   />
                 </TableCell>
                 <TableCell>

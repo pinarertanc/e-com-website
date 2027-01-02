@@ -2,6 +2,7 @@ import { ProductCard } from "@/components/storefront/product-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getStorefrontProducts } from "@/lib/products";
 import type { ProductCategory, ProductSort } from "@/types/product";
+
 type ProductGridProps = {
   category: ProductCategory | "all";
   sort: ProductSort;
@@ -29,7 +30,7 @@ export async function ProductGrid({ category, sort }: ProductGridProps) {
   }
 
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
       {products.map((product) => (
         <ProductCard
           key={product.id}
@@ -50,18 +51,18 @@ export async function ProductGrid({ category, sort }: ProductGridProps) {
 
 export function ProductGridSkeleton() {
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {Array.from({ length: 6 }).map((_, index) => (
+    <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+      {Array.from({ length: 8 }).map((_, index) => (
         <div
           key={index}
           className="overflow-hidden rounded-xl border border-border bg-card"
         >
-          <Skeleton className="aspect-4/3 w-full rounded-none" />
-          <div className="space-y-3 p-4">
-            <Skeleton className="h-5 w-3/4" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-2/3" />
-            <Skeleton className="h-6 w-24" />
+          <Skeleton className="aspect-square w-full rounded-none sm:aspect-4/5" />
+          <div className="space-y-2 p-3 sm:space-y-3 sm:p-4">
+            <Skeleton className="h-4 w-3/4 sm:h-5" />
+            <Skeleton className="h-3 w-full sm:h-4" />
+            <Skeleton className="h-3 w-2/3 sm:h-4" />
+            <Skeleton className="h-5 w-16 sm:h-6 sm:w-24" />
           </div>
         </div>
       ))}

@@ -2,8 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutGrid, PackagePlus, ShoppingBag, Users, FlaskConical } from "lucide-react";
+import {
+  LayoutGrid,
+  PackagePlus,
+  ShoppingBag,
+  Users,
+  FlaskConical,
+} from "lucide-react";
 
+import { BodyText, MutedText } from "@/components/typography";
 import { cn } from "@/lib/utils";
 
 const adminLinks = [
@@ -20,9 +27,9 @@ export function AdminSidebar() {
   return (
     <aside className="hidden w-60 shrink-0 border-r border-border bg-card md:block">
       <div className="flex h-full flex-col gap-1 p-4">
-        <p className="px-3 py-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+        <MutedText className="px-3 py-2 text-xs font-medium uppercase tracking-wide">
           Admin
-        </p>
+        </MutedText>
         <nav className="flex flex-col gap-1">
           {adminLinks.map(({ href, label, icon: Icon }) => {
             const isActive =
@@ -36,14 +43,21 @@ export function AdminSidebar() {
                 key={href}
                 href={href}
                 className={cn(
-                  "flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors",
+                  "flex items-center gap-2 rounded-lg px-3 py-2 transition-colors",
                   isActive
-                    ? "bg-primary/10 font-medium text-primary"
+                    ? "bg-primary/10 text-primary"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
                 <Icon className="size-4" />
-                {label}
+                <BodyText
+                  className={cn(
+                    "text-inherit",
+                    isActive ? "font-medium" : "font-normal",
+                  )}
+                >
+                  {label}
+                </BodyText>
               </Link>
             );
           })}

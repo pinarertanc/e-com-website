@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { MutedText, PageTitle } from "@/components/typography";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -41,19 +42,17 @@ export default async function DeleteProductPage({
   return (
     <main className="mx-auto max-w-2xl space-y-6 p-6">
       <div className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-          Delete product
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          Bu işlem ürünü veritabanından kalıcı olarak kaldırır.
-        </p>
+        <PageTitle>Delete product</PageTitle>
+        <MutedText className="text-sm">
+          This action permanently removes the product from the database.
+        </MutedText>
       </div>
 
       <Card className="border-destructive/30">
         <CardHeader>
-          <CardTitle>Silmeyi onayla</CardTitle>
+          <CardTitle>Confirm deletion</CardTitle>
           <CardDescription>
-            Aşağıdaki ürün silinecek. Bu işlem geri alınamaz.
+            The following product will be deleted. This action cannot be undone.
           </CardDescription>
         </CardHeader>
 
@@ -61,16 +60,16 @@ export default async function DeleteProductPage({
           <ProductSummaryCard product={product} />
 
           <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">
-            <li>Ürün kaydı veritabanından silinir.</li>
+            <li>The product record will be removed from the database.</li>
             <li>
               {imageCount > 0
-                ? `${imageCount} görsel Vercel Blob'dan da silinir.`
-                : "Bu ürüne bağlı görsel yok."}
+                ? `${imageCount} ${imageCount === 1 ? "image" : "images"} will also be deleted from Vercel Blob.`
+                : "There are no images associated with this product."}
             </li>
-            <li>Ürünün Stripe kaydı arşive alınır.</li>
+            <li>The Stripe product record will be archived.</li>
             <li>
-              Sadece mağazada gizlemek istiyorsan silmek yerine düzenleme
-              sayfasından "active" kutusunu kaldırman yeterli.
+              If you only want to hide it from the store, uncheck the
+              &quot;active&quot; box on the edit page instead of deleting it.
             </li>
           </ul>
         </CardContent>
@@ -78,11 +77,11 @@ export default async function DeleteProductPage({
         <CardFooter className="flex flex-wrap gap-3">
           <form action={handleDelete}>
             <Button type="submit" variant="destructive">
-              Ürünü kalıcı olarak sil
+              Permanently delete product
             </Button>
           </form>
           <Button asChild variant="outline">
-            <Link href="/admin/products">Vazgeç, kataloğa dön</Link>
+            <Link href="/admin/products">Cancel, back to catalog</Link>
           </Button>
         </CardFooter>
       </Card>

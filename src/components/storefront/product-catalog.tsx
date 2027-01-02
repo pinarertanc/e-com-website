@@ -1,51 +1,82 @@
 import { Suspense } from "react";
 
-import { ProductFilters } from "@/components/storefront/product-filters";
+import { MobileSidebarFilter } from "@/components/storefront/mobile-topbar-filter";
+import { SidebarFilter } from "@/components/storefront/sidebar-filter";
 import {
   ProductGrid,
   ProductGridSkeleton,
 } from "@/components/storefront/product-grid";
 import { parseStorefrontFilters } from "@/lib/products";
+import {
+  isAgeGroup,
+  isProductCondition,
+  type AgeGroup,
+  type ProductCondition,
+} from "@/types/product";
+
 type ProductCatalogProps = {
   searchParams: Record<string, string | string[] | undefined>;
+  showMobileFilter?: boolean;
 };
 
-export async function ProductCatalog({ searchParams }: ProductCatalogProps) {
+export async function ProductCatalog({
+  searchParams,
+  showMobileFilter = false,
+}: ProductCatalogProps) {
   const { categoryValue, sortValue } =
     await parseStorefrontFilters(searchParams);
 
+  const rawAge =
+    typeof searchParams.ageGroup === "string" ? searchParams.ageGroup : "";
+  const ageGroupValue: AgeGroup | "all" = isAgeGroup(rawAge) ? rawAge : "all";
+
+  const rawCondition =
+    typeof searchParams.condition === "string" ? searchParams.condition : "";
+  const conditionValue: ProductCondition | "all" = isProductCondition(
+    rawCondition,
+  )
+    ? rawCondition
+    : "all";
+
   return (
-    <div className="space-y-6">
-      {/*
-        Suspense boundaries keep the catalog responsive while async work finishes.
+    <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-8">
+      {showMobileFilter && (
+        <Suspense fallback={null}>
+          <MobileSidebarFilter
+            category={categoryValue}
+            ageGroup={ageGroupValue}
+            condition={conditionValue}
+            sort={sortValue}
+          />
+        </Suspense>
+      )}
 
-        1. ProductFilters — client component uses useSearchParams(). Next.js requires
-           a Suspense parent so the route can stream: the page shell renders first,
-           then the filters hydrate once search params are available.
+      <aside className="hidden lg:sticky lg:top-6 lg:block lg:w-64 lg:shrink-0">
+        <Suspense
+          fallback={
+            <div className="flex flex-col gap-3">
+              <div className="h-9 w-full animate-pulse rounded-lg bg-muted" />
+              <div className="h-9 w-full animate-pulse rounded-lg bg-muted" />
+            </div>
+          }
+        >
+          <SidebarFilter
+            category={categoryValue}
+            ageGroup={ageGroupValue}
+            condition={conditionValue}
+            sort={sortValue}
+          />
+        </Suspense>
+      </aside>
 
-        2. ProductGrid — async server component awaits Prisma. Without Suspense,
-           that fetch would block the entire page response. Wrapping it streams the
-           skeleton fallback immediately and swaps in the grid when data is ready.
-
-        The key resets this boundary when category/sort change so users see a fresh
-        loading state instead of stale products while the new query runs.
-      */}
-      <Suspense
-        fallback={
-          <div className="flex gap-3">
-            <div className="h-9 w-52 animate-pulse rounded-lg bg-muted" />
-            <div className="h-9 w-52 animate-pulse rounded-lg bg-muted" />
-          </div>
-        }
-      >
-        <ProductFilters category={categoryValue} sort={sortValue} />
-      </Suspense>
-      <Suspense
-        key={`${categoryValue}-${sortValue}`}
-        fallback={<ProductGridSkeleton />}
-      >
-        <ProductGrid category={categoryValue} sort={sortValue} />
-      </Suspense>
+      <div className="min-w-0 flex-1">
+        <Suspense
+          key={`${categoryValue}-${ageGroupValue}-${conditionValue}-${sortValue}`}
+          fallback={<ProductGridSkeleton />}
+        >
+          <ProductGrid category={categoryValue} sort={sortValue} />
+        </Suspense>
+      </div>
     </div>
   );
 }

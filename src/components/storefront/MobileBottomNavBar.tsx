@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useUser } from "@auth0/nextjs-auth0/client";
 import { ShoppingBag, PlusCircle, User } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { BodyText } from "@/components/typography";
 import { cn } from "@/lib/utils";
 
 export function MobileBottomNav() {
@@ -19,7 +20,7 @@ export function MobileBottomNav() {
         .join("")
         .toUpperCase()
         .slice(0, 2)
-    : "H";
+    : "U";
 
   return (
     <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 px-4 pb-3 pt-2 bg-background/90 backdrop-blur-md border-t border-border shadow-sm">
@@ -36,8 +37,11 @@ export function MobileBottomNav() {
           <div className="relative">
             <ShoppingBag className="w-5 h-5" />
           </div>
-          <span className="text-[11px] font-medium tracking-tight">Sepet</span>
+          <BodyText className="text-[11px] font-medium tracking-tight text-inherit">
+            Cart
+          </BodyText>
         </Link>
+
         <Link
           href="/sell"
           className="flex flex-col items-center justify-center -mt-5 cursor-pointer group"
@@ -45,16 +49,16 @@ export function MobileBottomNav() {
           <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/20 group-hover:scale-105 active:scale-95 transition-all">
             <PlusCircle className="w-6 h-6" />
           </div>
-          <span
+          <BodyText
             className={cn(
-              "text-[11px] font-bold mt-1 transition-colors",
+              "text-[11px] font-bold mt-1 transition-colors text-inherit",
               pathname === "/sell"
                 ? "text-primary"
                 : "text-muted-foreground group-hover:text-primary",
             )}
           >
-            İlan Ekle
-          </span>
+            Sell
+          </BodyText>
         </Link>
 
         {hasSession ? (
@@ -77,15 +81,15 @@ export function MobileBottomNav() {
             >
               <AvatarImage
                 src={user?.picture || ""}
-                alt={user?.name || "Profil"}
+                alt={user?.name || "Profile"}
               />
               <AvatarFallback className="bg-secondary text-secondary-foreground font-bold text-[9px]">
                 {userInitials}
               </AvatarFallback>
             </Avatar>
-            <span className="text-[11px] font-medium tracking-tight">
-              Profil
-            </span>
+            <BodyText className="text-[11px] font-medium tracking-tight text-inherit">
+              Profile
+            </BodyText>
           </Link>
         ) : (
           <a
@@ -96,9 +100,9 @@ export function MobileBottomNav() {
             )}
           >
             <User className="w-5 h-5" />
-            <span className="text-[11px] font-medium tracking-tight">
-              Giriş Yap
-            </span>
+            <BodyText className="text-[11px] font-medium tracking-tight text-inherit">
+              Log In
+            </BodyText>
           </a>
         )}
       </div>

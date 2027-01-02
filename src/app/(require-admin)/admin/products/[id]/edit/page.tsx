@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { PageTitle } from "@/components/typography";
 import { getProductById } from "@/lib/products";
 import { EditProductForm } from "@/components/admin/admin-edit-product-form";
 
@@ -16,7 +17,7 @@ export default async function EditProductPage({
 
   return (
     <div className="max-w-2xl mx-auto p-6 space-y-6">
-      <h1 className="text-2xl font-bold">Edit Product</h1>
+      <PageTitle>Edit Product</PageTitle>
       <EditProductForm product={product} />
     </div>
   );

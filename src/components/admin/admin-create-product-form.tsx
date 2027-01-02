@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState} from "react";
+import { useActionState } from "react";
 import Link from "next/link";
 import { FormField } from "../formField";
 
@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { BodyText, MutedText, SectionTitle } from "@/components/typography";
 import { cn } from "@/lib/utils";
 import { ACCEPTED_IMAGE_ACCEPT_ATTR, MAX_IMAGE_MB } from "@/lib/product-images";
 import { Currency, EU_CURRENCY_OPTIONS } from "@/types/currency";
@@ -62,19 +63,17 @@ export function CreateProductForm() {
   if (state?.success) {
     return (
       <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
-        <h2 className="text-lg font-semibold text-foreground">
-          Product created
-        </h2>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <SectionTitle className="text-lg">Product created</SectionTitle>
+        <MutedText className="mt-2 text-sm">
           The product was saved to MongoDB and images were uploaded to Vercel
           Blob.
-        </p>
-        <p className="mt-4 text-sm">
+        </MutedText>
+        <BodyText className="mt-4 font-normal">
           Product ID:{" "}
           <code className="rounded bg-muted px-1.5 py-0.5 text-xs">
             {state.productId}
           </code>
-        </p>
+        </BodyText>
         <div className="mt-6 flex gap-3">
           <Button asChild>
             <Link href="/admin/products/new">Create another product</Link>
@@ -100,13 +99,11 @@ export function CreateProductForm() {
 
       <section className="space-y-4">
         <div>
-          <h2 className="text-base font-semibold text-foreground">
-            Basic details
-          </h2>
-          <p className="text-sm text-muted-foreground">
+          <SectionTitle className="text-base">Basic details</SectionTitle>
+          <MutedText className="text-sm">
             Core product information stored in the <code>products</code>{" "}
             collection.
-          </p>
+          </MutedText>
         </div>
 
         <div className="grid gap-4">
@@ -119,7 +116,7 @@ export function CreateProductForm() {
               id="name"
               name="name"
               defaultValue={values.name}
-              placeholder="Bebek Arabası"
+              placeholder="Baby Stroller"
               required
               aria-invalid={Boolean(fieldError(fieldErrors, "name"))}
             />
@@ -134,7 +131,7 @@ export function CreateProductForm() {
               id="description"
               name="description"
               defaultValue={values.description}
-              placeholder="Lightweight trainers for everyday runs."
+              placeholder="Lightweight stroller with easy folding mechanism."
               required
               aria-invalid={Boolean(fieldError(fieldErrors, "description"))}
             />
@@ -211,7 +208,7 @@ export function CreateProductForm() {
                     }
                     required
                     className="h-4 w-4 text-primary focus:ring-primary border-primary accent-primary"
-                  ></Input>
+                  />
                   {option.label}
                 </Label>
               ))}
@@ -222,13 +219,11 @@ export function CreateProductForm() {
 
       <section className="space-y-4">
         <div>
-          <h2 className="text-base font-semibold text-foreground">
-            Pricing & inventory
-          </h2>
-          <p className="text-sm text-muted-foreground">
+          <SectionTitle className="text-base">Pricing & inventory</SectionTitle>
+          <MutedText className="text-sm">
             Price is entered in major units and stored as{" "}
             <code>priceCents</code> in the database.
-          </p>
+          </MutedText>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3">
@@ -297,11 +292,11 @@ export function CreateProductForm() {
 
       <section className="space-y-4">
         <div>
-          <h2 className="text-base font-semibold text-foreground">Images</h2>
-          <p className="text-sm text-muted-foreground">
+          <SectionTitle className="text-base">Images</SectionTitle>
+          <MutedText className="text-sm">
             Files are uploaded to Vercel Blob; only the returned URLs are saved
             on the product. Max {MAX_IMAGE_MB} MB per image.
-          </p>
+          </MutedText>
         </div>
 
         <FormField
@@ -323,23 +318,23 @@ export function CreateProductForm() {
 
       <section className="space-y-4">
         <div>
-          <h2 className="text-base font-semibold text-foreground">
-            Visibility
-          </h2>
-          <p className="text-sm text-muted-foreground">
+          <SectionTitle className="text-base">Visibility</SectionTitle>
+          <MutedText className="text-sm">
             Inactive products stay in the database but can be hidden from the
             storefront later.
-          </p>
+          </MutedText>
         </div>
 
-        <label className="flex items-center gap-3 text-sm">
+        <label className="flex items-center gap-3 cursor-pointer">
           <input
             type="checkbox"
             name="isActive"
             defaultChecked={values.isActive}
             className="size-4 rounded border border-input accent-primary"
           />
-          <span>Product is active and visible in the store</span>
+          <BodyText className="font-normal">
+            Product is active and visible in the store
+          </BodyText>
         </label>
       </section>
 

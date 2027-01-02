@@ -7,11 +7,13 @@ import {
   createProductImagesSchema,
 } from "@/lib/validation";
 import { put } from "@vercel/blob";
-import { stripe } from "@/lib/stripe";
+import { stripe, archiveStripeProduct } from "@/lib/stripe";
 import { auth0 } from "@/lib/auth0";
-import { parseFormValues, flattenFieldErrors } from "@/types/product";
-import { CreateProductState } from "@/types/product";
-import { archiveStripeProduct } from "@/lib/stripe";
+import {
+  parseFormValues,
+  flattenFieldErrors,
+  type CreateProductState,
+} from "@/types/product";
 import { priceStringToCents } from "@/types/currency";
 
 export async function createProduct(
@@ -22,7 +24,7 @@ export async function createProduct(
   const session = await auth0.getSession();
 
   if (!session || !session.user) {
-    throw new Error("Bu işlem için oturum açmanız gerekmektedir.");
+    throw new Error("You must be logged in to perform this action.");
   }
   const sellerId = session.user.sub;
 
@@ -65,10 +67,10 @@ export async function createProduct(
       }),
     );
   } catch (err) {
-    console.error("Vercel Blob Yükleme Hatası:", err);
+    console.error("Vercel Blob Upload Error:", err);
     return {
       success: false,
-      message: "Resimler yüklenirken bir sorun oluştu.",
+      message: "An error occurred while uploading images.",
       values,
     };
   }
@@ -76,7 +78,7 @@ export async function createProduct(
   if (!(imageUrls?.length > 0)) {
     return {
       success: false,
-      message: "Lütfen en az bir resim yükleyin.",
+      message: "Please upload at least one image.",
       values,
     };
   }
@@ -116,7 +118,7 @@ export async function createProduct(
 
       return {
         success: false,
-        message: "Failed saving product to database, please try again",
+        message: "Failed saving product to database, please try again.",
         values,
       };
     }
@@ -126,13 +128,13 @@ export async function createProduct(
       productId: createdProduct.id,
     };
   } catch (error) {
-    console.error("Veritabanı Kayıt Hatası:", error);
+    console.error("Database Save Error:", error);
     return {
       success: false,
       message:
         error instanceof Error
           ? error.message
-          : "Veritabanı bağlantı hatası oluştu.",
+          : "A database connection error occurred.",
       values,
     };
   }

@@ -16,20 +16,20 @@ export const ORDER_STATUS_OPTIONS: {
   value: OrderStatus;
   label: string;
 }[] = [
-  { value: OrderStatus.PENDING, label: "Beklemede" },
-  { value: OrderStatus.PAID, label: "Ödendi" },
-  { value: OrderStatus.EXPIRED, label: "Süresi Doldu" },
-  { value: OrderStatus.CANCELLED, label: "İptal Edildi" },
-  { value: OrderStatus.REFUNDED, label: "İade Edildi" },
+  { value: OrderStatus.PENDING, label: "Pending" },
+  { value: OrderStatus.PAID, label: "Paid" },
+  { value: OrderStatus.EXPIRED, label: "Expired" },
+  { value: OrderStatus.CANCELLED, label: "Cancelled" },
+  { value: OrderStatus.REFUNDED, label: "Refunded" },
 ];
 
 export const SHIPPING_STATUS_OPTIONS: {
   value: ShippingStatus;
   label: string;
 }[] = [
-  { value: ShippingStatus.NOT_SHIPPED, label: "Kargolanmadı" },
-  { value: ShippingStatus.SHIPPED, label: "Kargoda" },
-  { value: ShippingStatus.DELIVERED, label: "Teslim Edildi" },
+  { value: ShippingStatus.NOT_SHIPPED, label: "Not Shipped" },
+  { value: ShippingStatus.SHIPPED, label: "Shipped" },
+  { value: ShippingStatus.DELIVERED, label: "Delivered" },
 ];
 
 export function isOrderStatus(value: string): value is OrderStatus {

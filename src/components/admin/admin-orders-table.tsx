@@ -10,6 +10,7 @@ import {
   OrderStatusSelect,
   ShippingStatusSelect,
 } from "@/components/admin/admin-orders-status-select";
+import { BodyText, MutedText } from "@/components/typography";
 import { db } from "@/prisma/db";
 import { Currency, formatPrice, isCurrency } from "@/types/currency";
 import type { OrderStatus, ShippingStatus } from "@/types/order";
@@ -23,10 +24,10 @@ export async function AdminOrdersTable() {
   if (orders.length === 0) {
     return (
       <div className="flex min-h-48 flex-col items-center justify-center rounded-xl border border-dashed border-border bg-muted/30 px-6 py-12 text-center">
-        <p className="text-sm font-medium text-foreground">No orders yet</p>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <BodyText>No orders yet</BodyText>
+        <MutedText className="mt-1 text-sm">
           Customer orders will appear here once a purchase is completed.
-        </p>
+        </MutedText>
       </div>
     );
   }
@@ -66,7 +67,7 @@ export async function AdminOrdersTable() {
                     #{order._id.slice(-6)}
                   </div>
                   <div className="text-xs text-muted-foreground">
-                    {new Date(order.createdAt).toLocaleDateString("tr-TR")}
+                    {new Date(order.createdAt).toLocaleDateString("en-GB")}
                   </div>
                 </TableCell>
                 <TableCell>
@@ -81,7 +82,7 @@ export async function AdminOrdersTable() {
                   <ul className="space-y-1 text-xs">
                     {order.orderItems.map((item) => (
                       <li key={item._id}>
-                        {item.quantity}x Ürün (#{item.productId.slice(-6)})
+                        {item.quantity}x Item (#{item.productId.slice(-6)})
                       </li>
                     ))}
                   </ul>

@@ -42,16 +42,16 @@ export function CheckoutSummary({ selectedItems }: CheckoutSummaryProps) {
       const data = await response.json();
 
       if (!response.ok || !data.url) {
-        throw new Error(data.error || "Ödeme oturumu başlatılamadı.");
+        throw new Error(data.error || "Unable to start checkout session.");
       }
 
       window.location.href = data.url;
     } catch (error) {
-      console.error("Checkout başlatma hatası:", error);
+      console.error("Checkout initiation error:", error);
       setErrorMsg(
         error instanceof Error
           ? error.message
-          : "Ödeme başlatılırken bir hata oluştu.",
+          : "An error occurred while starting checkout.",
       );
       setIsLoading(false);
     }
@@ -59,31 +59,32 @@ export function CheckoutSummary({ selectedItems }: CheckoutSummaryProps) {
 
   return (
     <div className="flex h-fit w-full flex-col gap-4 rounded-xl border bg-muted/30 p-5 lg:w-80">
-      <PageTitle>Sipariş Özeti</PageTitle>
+      <PageTitle>Order Summary</PageTitle>
 
       <div className="space-y-3 border-b pb-4 text-sm">
         <div className="flex items-center justify-between">
-          <MutedText>Seçilen Ürün</MutedText>
-          <span className="font-medium">{selectedItems.length} kalem</span>
+          <MutedText>Selected Items</MutedText>
+          <span className="font-medium">
+            {selectedItems.length}{" "}
+            {selectedItems.length === 1 ? "item" : "items"}
+          </span>
         </div>
 
         <div className="flex items-center justify-between">
-          <MutedText>Ürünler Toplamı</MutedText>
+          <MutedText>Subtotal</MutedText>
           <span>{formatPrice(subtotalCents, currency)}</span>
         </div>
 
         <div className="flex items-center justify-between">
-          <MutedText>Kargo Ücreti</MutedText>
+          <MutedText>Shipping</MutedText>
           <span>
-            {shippingCents === 0
-              ? "Ücretsiz"
-              : formatPrice(shippingCents, currency)}
+            {shippingCents === 0 ? "Free" : formatPrice(shippingCents, currency)}
           </span>
         </div>
       </div>
 
       <div className="flex items-center justify-between font-semibold">
-        <BodyText>Toplam</BodyText>
+        <BodyText>Total</BodyText>
         <BodyText>{formatPrice(totalCents, currency)}</BodyText>
       </div>
 
@@ -95,10 +96,10 @@ export function CheckoutSummary({ selectedItems }: CheckoutSummaryProps) {
         onClick={handleCheckout}
       >
         {isLoading
-          ? "Yönlendiriliyor..."
+          ? "Redirecting..."
           : selectedItems.length === 0
-            ? "Ödeme İçin Ürün Seçin"
-            : `Ödeme Yap (${formatPrice(totalCents, currency)})`}
+            ? "Select Items to Checkout"
+            : `Checkout (${formatPrice(totalCents, currency)})`}
       </CheckoutButton>
     </div>
   );

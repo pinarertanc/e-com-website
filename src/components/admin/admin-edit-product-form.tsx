@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { BodyText, MutedText, SectionTitle } from "@/components/typography";
 import { ACCEPTED_IMAGE_ACCEPT_ATTR } from "@/lib/product-images";
 import { EU_CURRENCY_OPTIONS } from "@/types/currency";
 import {
@@ -37,9 +38,9 @@ export function EditProductForm({ product }: EditProductFormProps) {
   );
   const [imagesToDelete, setImagesToDelete] = useState<string[]>([]);
 
-  const handleRemoveExistingImage = (imageUrls: string) => {
-    setExistingImages((prev) => prev.filter((url) => url !== imageUrls));
-    setImagesToDelete((prev) => [...prev, imageUrls]);
+  const handleRemoveExistingImage = (imageUrl: string) => {
+    setExistingImages((prev) => prev.filter((url) => url !== imageUrl));
+    setImagesToDelete((prev) => [...prev, imageUrl]);
   };
 
   return (
@@ -85,13 +86,11 @@ export function EditProductForm({ product }: EditProductFormProps) {
 
       <section className="space-y-4">
         <div>
-          <h2 className="text-base font-semibold text-foreground">
-            Basic details
-          </h2>
-          <p className="text-sm text-muted-foreground">
+          <SectionTitle className="text-base">Basic details</SectionTitle>
+          <MutedText className="text-sm">
             Core product information stored in the <code>products</code>{" "}
             collection.
-          </p>
+          </MutedText>
         </div>
 
         <div className="grid gap-4">
@@ -109,7 +108,7 @@ export function EditProductForm({ product }: EditProductFormProps) {
               id="name"
               name="name"
               defaultValue={product.name}
-              placeholder="Ürün adı"
+              placeholder="Product name"
               required
             />
           </FormField>
@@ -119,7 +118,7 @@ export function EditProductForm({ product }: EditProductFormProps) {
               id="description"
               name="description"
               defaultValue={product.description}
-              placeholder="Ürün açıklaması"
+              placeholder="Product description"
               required
             />
           </FormField>
@@ -181,13 +180,11 @@ export function EditProductForm({ product }: EditProductFormProps) {
 
       <section className="space-y-4">
         <div>
-          <h2 className="text-base font-semibold text-foreground">
-            Pricing & inventory
-          </h2>
-          <p className="text-sm text-muted-foreground">
+          <SectionTitle className="text-base">Pricing & inventory</SectionTitle>
+          <MutedText className="text-sm">
             Price is entered in major units and stored as{" "}
             <code>priceCents</code> in the database.
-          </p>
+          </MutedText>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3">
@@ -235,10 +232,10 @@ export function EditProductForm({ product }: EditProductFormProps) {
 
       <section className="space-y-4">
         <div>
-          <h2 className="text-base font-semibold text-foreground">Images</h2>
-          <p className="text-sm text-muted-foreground">
+          <SectionTitle className="text-base">Images</SectionTitle>
+          <MutedText className="text-sm">
             Manage existing images or upload new ones to Vercel Blob.
-          </p>
+          </MutedText>
         </div>
 
         {existingImages.length > 0 && (
@@ -262,7 +259,8 @@ export function EditProductForm({ product }: EditProductFormProps) {
                     type="button"
                     onClick={() => handleRemoveExistingImage(url)}
                     className="absolute top-1 right-1 bg-destructive text-white rounded-full size-5 flex items-center justify-center text-xs opacity-90 hover:opacity-100 transition-opacity"
-                    title="Görseli Sil"
+                    title="Remove image"
+                    aria-label="Remove image"
                   >
                     ✕
                   </button>
@@ -284,14 +282,16 @@ export function EditProductForm({ product }: EditProductFormProps) {
       </section>
 
       <section className="space-y-4">
-        <label className="flex items-center gap-3 text-sm cursor-pointer">
+        <label className="flex items-center gap-3 cursor-pointer">
           <input
             type="checkbox"
             name="isActive"
             defaultChecked={product.isActive}
             className="size-4 rounded border border-input accent-primary"
           />
-          <span>Product is active and visible in the store</span>
+          <BodyText className="font-normal">
+            Product is active and visible in the store
+          </BodyText>
         </label>
       </section>
 

@@ -26,22 +26,22 @@ export async function updateProfileAction(
       return {
         success: false,
         message: null,
-        error: "Lütfen formdaki hataları düzeltiniz.",
+        error: "Please fix the errors in the form.",
         errors: flattenedErrors,
       };
     }
 
     const user = await requireUser();
     if (!user.sub) {
-  throw new Error('Auth0 user ID (sub) is missing.');
-}
+      throw new Error("Auth0 user ID (sub) is missing.");
+    }
 
     await updateUserProfile(user.sub, validationResult.data);
 
     revalidatePath("/user/settings");
     return {
       success: true,
-      message: "Profil bilgileriniz başarıyla güncellendi!",
+      message: "Your profile has been updated successfully!",
       error: null,
     };
   } catch (error) {
@@ -49,7 +49,7 @@ export async function updateProfileAction(
     return {
       success: false,
       message: null,
-      error: "Bir sorun oluştu, lütfen tekrar deneyin.",
+      error: "Something went wrong, please try again.",
     };
   }
 }

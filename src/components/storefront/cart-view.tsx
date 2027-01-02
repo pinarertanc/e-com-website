@@ -2,8 +2,7 @@
 
 import { CartViewProps } from "@/types/cart";
 import { useState } from "react";
-import { PageTitle } from "../typography";
-import { MutedText } from "../typography";
+import { PageTitle, MutedText } from "../typography";
 import { Button } from "../ui/button";
 import Link from "next/link";
 import { CheckoutSummary } from "./checkout-summary";
@@ -17,12 +16,12 @@ export function CartView({ initialItems }: CartViewProps) {
   if (initialItems.length === 0) {
     return (
       <div className="flex min-h-48 flex-col items-center justify-center rounded-xl border border-dashed border-border bg-muted/30 px-6 py-12 text-center">
-        <PageTitle>Sepetiniz Boş</PageTitle>
-        <MutedText>
-          Henüz sepetinize eklenmiş bir ürün bulunmamaktadır.
+        <PageTitle>Your Cart is Empty</PageTitle>
+        <MutedText className="mt-2">
+          You don&apos;t have any items in your cart yet.
         </MutedText>
         <Button asChild className="mt-4">
-          <Link href="/home">Alışverişe Devam Et</Link>
+          <Link href="/home">Continue Shopping</Link>
         </Button>
       </div>
     );

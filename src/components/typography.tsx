@@ -15,6 +15,14 @@ export function PageTitle({ children, className = "" }: TypographyProps) {
   );
 }
 
+export function SectionTitle({ children, className = "" }: TypographyProps) {
+  return (
+    <h3 className={`text-sm font-semibold text-foreground ${className}`}>
+      {children}
+    </h3>
+  );
+}
+
 export function MutedText({ children, className = "" }: TypographyProps) {
   return (
     <p className={`text-base text-muted-foreground ${className}`}>{children}</p>
