@@ -2,7 +2,6 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
@@ -49,66 +48,69 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-
 @layer base {
   :root {
-    --background: oklch(0.985 0.008 165);
-    --foreground: oklch(0.20 0.04 165);
+    --background: oklch(0.985 0.004 260);
+    --foreground: oklch(0.24 0.035 260);
 
     --card: oklch(1 0 0);
-    --card-foreground: oklch(0.20 0.04 165);
+    --card-foreground: oklch(0.24 0.035 260);
     --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.20 0.04 165);
+    --popover-foreground: oklch(0.24 0.035 260);
 
-    --primary: oklch(0.58 0.16 162);
+    /* Logo Koyu Lacivert / Antrasit (#1E293B) */
+    --primary: oklch(0.28 0.04 260);
     --primary-foreground: oklch(0.99 0 0);
 
-    --secondary: oklch(0.95 0.02 170);
-    --secondary-foreground: oklch(0.30 0.08 170);
+    /* Yumuşak Sıcak Krem / Altın Tonu */
+    --secondary: oklch(0.955 0.025 75);
+    --secondary-foreground: oklch(0.28 0.04 260);
 
-    --muted: oklch(0.94 0.015 165);
-    --muted-foreground: oklch(0.50 0.03 165);
+    --muted: oklch(0.945 0.008 260);
+    --muted-foreground: oklch(0.52 0.025 260);
 
-    --accent: oklch(0.92 0.03 168);
-    --accent-foreground: oklch(0.40 0.12 165);
+    /* Logo Hardal / Altın Sarısı Vurgusu (#D97706) */
+    --accent: oklch(0.93 0.055 75);
+    --accent-foreground: oklch(0.52 0.14 60);
 
     --destructive: oklch(0.60 0.22 25);
     --destructive-foreground: oklch(0.98 0 0);
 
-    --border: oklch(0.90 0.02 165);
-    --input: oklch(0.90 0.02 165);
-    --ring: oklch(0.58 0.16 162);
+    --border: oklch(0.90 0.012 260);
+    --input: oklch(0.90 0.012 260);
+    --ring: oklch(0.66 0.16 65);
 
     --radius: 0.75rem;
   }
 
   .dark {
-    --background: oklch(0.14 0.03 165);
-    --foreground: oklch(0.96 0.01 165);
+    --background: oklch(0.16 0.025 260);
+    --foreground: oklch(0.96 0.008 260);
 
-    --card: oklch(0.18 0.03 165);
-    --card-foreground: oklch(0.96 0.01 165);
-    --popover: oklch(0.18 0.03 165);
-    --popover-foreground: oklch(0.96 0.01 165);
+    --card: oklch(0.20 0.03 260);
+    --card-foreground: oklch(0.96 0.008 260);
+    --popover: oklch(0.20 0.03 260);
+    --popover-foreground: oklch(0.96 0.008 260);
 
-    --primary: oklch(0.62 0.17 162);
-    --primary-foreground: oklch(0.99 0 0);
+    /* Karanlık modda butonlar ve vurgular için sıcak altın sarısı */
+    --primary: oklch(0.72 0.16 68);
+    --primary-foreground: oklch(0.18 0.03 260);
 
-    --secondary: oklch(0.24 0.04 168);
-    --secondary-foreground: oklch(0.92 0.02 165);
+    --secondary: oklch(0.25 0.03 260);
+    --secondary-foreground: oklch(0.92 0.01 260);
 
-    --muted: oklch(0.22 0.03 165);
-    --muted-foreground: oklch(0.65 0.03 165);
+    --muted: oklch(0.23 0.025 260);
+    --muted-foreground: oklch(0.68 0.02 260);
 
-    --accent: oklch(0.26 0.05 165);
-    --accent-foreground: oklch(0.95 0.02 165);
+    --accent: oklch(0.28 0.04 260);
+    --accent-foreground: oklch(0.80 0.14 75);
 
     --destructive: oklch(0.45 0.18 25);
     --destructive-foreground: oklch(0.98 0 0);
 
-    --border: oklch(0.24 0.03 165);
-    --input: oklch(0.24 0.03 165);
-    --ring: oklch(0.62 0.17 162);
+    --border: oklch(0.27 0.025 260);
+    --input: oklch(0.27 0.025 260);
+    --ring: oklch(0.72 0.16 68);
   }
 
   * {

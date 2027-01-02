@@ -9,8 +9,7 @@ export function BrandLogo() {
       height={90}
       priority
       unoptimized
-      style={{ width: "auto" }}
-      className="!h-10 sm:!h-14 md:!h-16 lg:!h-20 max-w-none object-contain group-hover:scale-105 transition-transform"
+      className="h-10 sm:h-12 md:h-14 w-auto object-contain group-hover:scale-105 transition-transform"
     />
   );
 }
