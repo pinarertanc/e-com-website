@@ -4,7 +4,7 @@ export function BrandLogo() {
   return (
     <Image
       src="/logo.png"
-      alt="Hurç Logo"
+      alt="Tiny Tyrants Market Logo"
       width={260}
       height={90}
       priority

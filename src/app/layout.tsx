@@ -21,15 +21,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 export const metadata: Metadata = {
-  metadataBase: new URL("https://hurc.com"),
+  metadataBase: new URL("https://tinytyrantsmarket.com"),
   title: {
-    default: "Hurç | Çocuk Eşyalarını Paraya Çevir, Evde Yer Aç",
-    template: "%s | Hurç",
+    default: "Tiny Tyrants Market | Cash In What They Outgrew, Reclaim Your House",
+    template: "%s | Tiny Tyrants Market",
   },
   description:
-    "Küçülenleri hurçta tutma, paraya çevir! İkinci el bebek ve çocuk kıyafetleri, bebek arabaları, oyuncaklar ve çok daha fazlası güvenli alışverişle Hurç'ta.",
-  authors: [{ name: "Hurç" }],
-  creator: "Hurç",
+    "Stop hoarding what they outgrew and turn it into cash! Shop secondhand baby and kids clothes, strollers, toys, and more securely at Tiny Tyrants Market.",
+  authors: [{ name: "Tiny Tyrants Market" }],
+  creator: "Tiny Tyrants Market",
   robots: {
     index: true,
     follow: true,
