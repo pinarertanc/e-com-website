@@ -1,7 +1,11 @@
 "use server";
 
 import { getSessionUser } from "@/lib/auth0-utils";
-import { findCartItemByUserAndProduct, upsertCartItem } from "@/lib/cart";
+import {
+  findCartItemByUserAndProduct,
+  removeCartItemsByIds,
+  upsertCartItem,
+} from "@/lib/cart";
 import { getProductById } from "@/lib/products";
 import { AddToCartResult } from "@/types/cart";
 import { revalidatePath } from "next/cache";
@@ -75,6 +79,42 @@ export async function addToCartAction(
     return {
       success: false,
       error: "An error occurred while adding the item to your cart.",
+    };
+  }
+}
+
+export async function removeFromCartAction(
+  cartItemId: string,
+): Promise<AddToCartResult> {
+  try {
+    const user = await getSessionUser();
+    if (!user || !user.sub) {
+      return {
+        success: false,
+        error: "You must be logged in to remove items from your cart.",
+      };
+    }
+
+    if (!cartItemId) {
+      return {
+        success: false,
+        error: "Invalid cart item.",
+      };
+    }
+
+    await removeCartItemsByIds(user.sub, [cartItemId]);
+
+    revalidatePath("/cart");
+
+    return {
+      success: true,
+      message: "Item removed from cart.",
+    };
+  } catch (error) {
+    console.error("RemoveFromCartAction error:", error);
+    return {
+      success: false,
+      error: "An error occurred while removing the item from your cart.",
     };
   }
 }

@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { Trash2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   Table,
@@ -13,18 +15,22 @@ import {
 import { Currency, formatPrice } from "@/types/currency";
 import type { CartItemsWithProduct } from "@/types/cart";
 
-interface CheckoutProductsTableProps {
+export interface CheckoutProductsTableProps {
   items: CartItemsWithProduct[];
   selectedIds: string[];
-  onToggleSelect: (id: string) => void;
+  removingId?: string | null;
+  onToggleSelect: (cartItemId: string) => void;
   onToggleAll: () => void;
+  onRemoveItem: (cartItemId: string) => void;
 }
 
 export function CheckoutProductsTable({
   items,
   selectedIds,
+  removingId,
   onToggleSelect,
   onToggleAll,
+  onRemoveItem,
 }: CheckoutProductsTableProps) {
   const isAllSelected = items.length > 0 && selectedIds.length === items.length;
 
@@ -36,7 +42,7 @@ export function CheckoutProductsTable({
             <TableHead className="w-12">
               <Input
                 type="checkbox"
-                className="size-4 cursor-pointer"
+                className="size-4 cursor-pointer accent-ring"
                 checked={isAllSelected}
                 onChange={onToggleAll}
                 aria-label="Select all"
@@ -46,23 +52,30 @@ export function CheckoutProductsTable({
             <TableHead>Product</TableHead>
             <TableHead className="text-center">Quantity</TableHead>
             <TableHead className="text-right">Total Price</TableHead>
+            <TableHead className="w-12">
+              <span className="sr-only">Actions</span>
+            </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {items.map(({ id, product, quantity }) => {
             const isChecked = selectedIds.includes(id);
+            const isRemoving = removingId === id;
             const rowTotalCents = product.priceCents * quantity;
 
             return (
               <TableRow
                 key={id}
-                className={`transition-opacity ${!isChecked ? "opacity-50" : ""}`}
+                className={`transition-opacity ${
+                  !isChecked || isRemoving ? "opacity-50" : ""
+                }`}
               >
                 <TableCell>
                   <Input
                     type="checkbox"
-                    className="size-4 cursor-pointer"
+                    className="size-4 cursor-pointer accent-ring"
                     checked={isChecked}
+                    disabled={isRemoving}
                     onChange={() => onToggleSelect(id)}
                     aria-label={`Select ${product.name}`}
                   />
@@ -84,6 +97,19 @@ export function CheckoutProductsTable({
                 <TableCell className="text-center">{quantity}</TableCell>
                 <TableCell className="text-right font-medium">
                   {formatPrice(rowTotalCents, product.currency as Currency)}
+                </TableCell>
+                <TableCell className="text-right">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    disabled={isRemoving}
+                    onClick={() => onRemoveItem(id)}
+                    aria-label={`Remove ${product.name} from cart`}
+                    className="text-muted-foreground hover:text-destructive"
+                  >
+                    <Trash2 className="size-4" />
+                  </Button>
                 </TableCell>
               </TableRow>
             );
